@@ -1,0 +1,77 @@
+# DRAFT research record - NOT verified, NOT an authorisation. See verification.notes.
+# The official policy page could NOT be read on 2026-12-18 (empty HTTP 202 response), so no
+# claim in this record is supported by a page read. Everything below is unknown / not assessed
+# until a human reads the page in a browser.
+# The original prose draft is research/organisations/zepto.md (unchanged); its claims are NOT carried.
+
+identity:
+  id: zepto
+  name: Zepto
+  kind: company
+  homepage: https://www.zepto.com
+  ecosystems: []
+
+# Empty on purpose: no page was successfully read. The policy URL is held in
+# disclosure_policy.policy_url. [] here does NOT mean "no policy exists".
+policy_sources: []
+
+disclosure_policy:
+  policy_url: https://www.zepto.com/s/responsible-disclosure-policy
+  coordinated_disclosure: unknown
+  disclosure_window_days: unknown
+  public_disclosure_permitted: unknown
+  safe_harbour: unknown
+  safe_harbour_quote: null
+  requires_nda: unknown
+  requires_account_or_platform: unknown
+
+recognition_mechanisms:
+  - type: hall_of_fame
+    commitment: unknown
+    conditions: "Original draft claims a discretionary Hall of Fame; unsupported until the page is read."
+    opt_out_of_credit: unknown
+    source_url: https://www.zepto.com/s/responsible-disclosure-policy
+    quote: null
+    retrieved_on: null             # DEVIATION: schema requires a date. The page was not retrieved, so none is given.
+
+prior_acknowledgements: []         # NOT assessed; [] does not mean "none"
+
+permitted_assets: []               # NOT assessed. The original draft's asset list is unsupported and not carried.
+
+prohibited_activities: []          # NOT assessed. The original draft's list is unsupported and not carried.
+
+reporting:
+  channels:
+    - kind: other
+      address_or_url: unknown
+      encrypted: unknown
+  pgp_fingerprint: null
+  expected_content: []
+  language: en
+  response_targets:
+    ack_days: unknown
+    triage_days: unknown
+    fix_days: unknown
+
+responsiveness_evidence: []
+
+blockers: []                       # none assessed by a human
+
+verification:
+  status: draft
+  verified_by: null
+  verified_on: null
+  max_age_days: 180
+  next_review_due: null
+  prepared_with_ai: true
+  notes: |
+    DRAFT. Not verified. Does not authorise any testing.
+    The cited policy page returned an empty HTTP 202 response to an AI-assisted read on
+    2026-12-18, so nothing here was checked against it. The original prose draft (zepto.md)
+    contains an asset list, a contact address, exclusions and a recognition description that this
+    record deliberately does not carry because they have no verified basis. A human must read the
+    page in a browser, then fill: policy_sources, recognition_mechanisms (with verbatim quotes),
+    permitted_assets, prohibited_activities, reporting and the disclosure_policy fields.
+    Unknown whether a separate Hall of Fame page exists.
+    retrieved_on in the recognition entry is null on purpose (see the comment there).
+    Homepage derived from the cited URL, not independently checked.
