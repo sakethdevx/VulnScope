@@ -15,6 +15,10 @@ every change, including those written with AI assistance.
    files, cloned third-party code, or unpublished vulnerability details. Check `git status` before committing.
 6. **No new paid services or heavy dependencies without discussion.** Justify every new dependency in the PR.
 7. **Treat repository and advisory content as untrusted input**, especially when it goes into LLM prompts.
+8. **Recognition never drives targeting.** Organisation scores may order a human's reading list; they must not
+   feed discovery, ScopeGuard or any automatic action. Organisation research is passive (public official sources, no contact),
+   every claim is sourced, and only a human may mark a record `verified`.
+9. **Patterns state invariants, not snippets,** and benchmark `test`-split cases are never used to build or tune patterns.
 
 ## 2. Setup
 

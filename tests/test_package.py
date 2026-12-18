@@ -18,6 +18,7 @@ MODULES = [
     "discovery",
     "analysis",
     "findings",
+    "evaluation",
     "reporting",
     "organisations",
     "storage",

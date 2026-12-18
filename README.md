@@ -7,7 +7,7 @@ software and report them responsibly. It studies vulnerabilities that were
 already discovered and fixed, extracts the root cause and a reusable *pattern*,
 and checks whether the same weakness exists in other **authorised** projects.
 
-> **Status:** Phase 0 - documentation and project foundation. No application
+> **Status:** Phase 0 - documentation, project foundation and organisation research (v0.2 plan). No application
 > functionality exists yet. See [PROJECT_PLAN.md](PROJECT_PLAN.md).
 
 ---
@@ -91,7 +91,9 @@ authorisation machinery has been proven on the white-box path.
 - AI-assisted vulnerability analysis
 - Evidence-based finding verification and false-positive reduction
 - Professional vulnerability report generation
-- Organisation database with recognition policies
+- Recognition intelligence: organisation database with verified disclosure and recognition policies, and a transparent, explainable scoring rubric (it orders a human's reading list; it never selects targets)
+- Invariant-based vulnerability patterns (mechanism, preconditions, missing checks, remediation), not code snippets
+- Evaluation framework: benchmark of known vulnerable/fixed cases, precision/recall/false-positive rate, cross-repository transfer, comparison with Semgrep
 - Tracking of acknowledgements, accepted reports, remediations and researcher recognition
 
 ## Technology stack
@@ -120,20 +122,25 @@ VulnScope/
 ├── CONTRIBUTING.md        Conventions: style, testing, commits, review
 ├── pyproject.toml         Packaging and tooling config (no runtime deps yet)
 ├── scopes/                Target authorisation manifests (only the example is committed)
+├── research/organisations/  Manually researched, human-verified organisation records
 ├── src/vulnscope/         Application package
 │   ├── core/              Config, ScopeGuard, audit log, finding state machine
 │   ├── intel/             OSV / GHSA / NVD / CWE collectors
 │   ├── corpus/            Vulnerable-vs-fixed diff corpus
-│   ├── patterns/          Root causes and pattern database
+│   ├── patterns/          Root causes, security invariants, pattern database
 │   ├── discovery/         Cross-repository pattern matching
 │   ├── analysis/          Static analysers and AI-assist interface
+│   ├── evaluation/        Benchmark, metrics, baselines, transfer measurement
 │   ├── findings/          Evidence, verification, false-positive reduction
 │   ├── reporting/         Report drafting (never submission)
-│   ├── organisations/     Organisation DB, recognition, outcome tracking
+│   ├── organisations/     Organisation records, recognition scoring, outcome tracking
 │   ├── storage/           PostgreSQL models, repositories, migrations
 │   └── api/               FastAPI layer
 ├── tests/                 Unit tests (mirrors src/ layout)
-└── docs/                  Extra documentation (ADRs etc.) as needed
+└── docs/
+    ├── schemas/           Organisation record schema + example
+    ├── recognition-scoring.md   Scoring rubric (v0 draft)
+    └── adr/               Architecture decision records
 ```
 
 A `frontend/` directory will be added in Phase 11. Runtime data (`data/`,
@@ -162,22 +169,24 @@ ruff format --check .        # formatting
 | [PROJECT_PLAN.md](PROJECT_PLAN.md) | Phases, deliverables, exit criteria, when each dependency arrives |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Module responsibilities, data flow, security model, decisions |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Conventions and workflow |
+| [docs/schemas/organisation.md](docs/schemas/organisation.md) | Organisation record schema (preliminary) |
+| [docs/recognition-scoring.md](docs/recognition-scoring.md) | Transparent recognition scoring rubric (draft) |
 
 ## Roadmap
 
 | Phase | Theme |
 |---|---|
-| 0 | Documentation and foundation (**current**) |
-| 1 | Core: configuration, ScopeGuard, audit log, finding state machine |
+| 0 | Documentation, foundation and organisation research (**current**) |
+| 1a / 1b | Core safety (ScopeGuard, audit, state machine) / organisation records and recognition scoring |
 | 2 | Advisory intelligence ingestion + PostgreSQL |
-| 3 | Vulnerable/fixed corpus |
-| 4 | Root causes and pattern database |
-| 5 | Static-analysis integration |
+| 3 | Curated vulnerable/fixed corpus (50-100 pairs) and benchmark seed |
+| 4 | Root causes, security invariants and pattern database |
+| 5a / 5b | Static-analysis integration / evaluation framework and baselines |
 | 6 | Cross-repository discovery |
-| 7 | AI-assisted analysis |
+| 7 | AI-assisted analysis (manual provider first) and AI evaluation |
 | 8 | Evidence and verification |
 | 9 | Report generation |
-| 10 | Organisations and recognition tracking |
+| 10 | Outcome tracking and recognition ledger |
 | 11 | API and frontend |
 | 12 | Authorised black-box mode |
 

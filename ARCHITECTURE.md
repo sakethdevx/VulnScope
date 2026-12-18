@@ -1,6 +1,7 @@
 # VulnScope - Architecture
 
-Status: **proposed** (Phase 0). Details will be refined, and recorded as ADRs in
+Status: **proposed, v0.2** (Phase 0; incorporates review feedback, see the revision history in
+[PROJECT_PLAN.md](PROJECT_PLAN.md)). Details will be refined, and recorded as ADRs in
 `docs/adr/`, as each phase is implemented.
 
 ## 1. Goals and constraints
@@ -12,6 +13,9 @@ Status: **proposed** (Phase 0). Details will be refined, and recorded as ADRs in
 - Keep a human in control of every consequential decision.
 - Stay small enough to be built and maintained by one researcher on a laptop
   (MacBook Air, 16 GB RAM).
+- Direct effort toward organisations that publicly commit to, and demonstrably practise, recognising
+  researchers, while keeping authorisation and report quality strictly ahead of recognition.
+- Measure effectiveness: claims about the approach are backed by benchmark results against conventional tools.
 
 **Constraints**
 
@@ -32,22 +36,26 @@ module boundaries (below) keep the option to split later.
 from modules below it, never above.
 
 ```
-        api                      (HTTP layer; thin)
-         |
-   reporting   organisations
-         |
-      findings
-         |
- discovery   analysis
-         |
-      patterns
-         |
-       corpus
-         |
-        intel
-         |
-  storage   core                 (core imports nothing from the others)
+            api                        (HTTP layer; thin)
+             |
+    reporting   evaluation             (evaluation consumes everything below it)
+             |
+          findings
+             |
+     discovery   analysis
+             |
+          patterns
+             |
+           corpus
+             |
+    intel   organisations              (peers: neither imports the other)
+             |
+      storage   core                   (core imports nothing from the others)
 ```
+
+`organisations` deliberately sits **below** `discovery`: discovery cannot import it, so a recognition
+score has no path into target selection or scanning. `reporting` may import it to read an organisation's
+reporting procedure. Modules in the same row do not import each other.
 
 Rules of thumb:
 
@@ -112,11 +120,17 @@ Builds the vulnerable-versus-fixed dataset.
 - Output: `VulnFixPair` records.
 
 ### `patterns`
-Holds knowledge extracted from the corpus.
+Holds knowledge extracted from the corpus. A pattern describes **why code is vulnerable**, not **what it looks like**.
 
-- `RootCause`: weakness class (CWE), vulnerable construct, missing control / unsafe API, fix idiom, source->sink sketch.
-- `Pattern`: language-specific, detection hints, linked examples, `status: draft | curated | rejected`.
-- Proposals can come from heuristics now and AI later; **only `curated` patterns are used for discovery.**
+- `RootCause`: links corpus pairs to the security invariant they violated; weakness class (CWE).
+- `Pattern` (see section 5.1): vulnerability **mechanism**, **security invariant**, **preconditions**, source / sink /
+  sanitiser model where applicable, **missing security checks**, **framework variations**, **remediation strategies**,
+  known-safe counter-examples, provenance, confidence, `status: draft | curated | rejected`. Code snippets appear only as
+  linked examples, never as the definition. Validation rejects snippet-only patterns.
+- `Detector`: a derived artifact (Semgrep rule, query, AI-assisted check) that *implements* a pattern's invariant. A pattern can have
+  several detectors; each carries its own evaluation results.
+- Proposals can come from heuristics now and AI later; **only `curated` patterns are used for discovery**, and patterns are built
+  from the `dev` benchmark split only.
 
 ### `discovery`
 Applies patterns to authorised code (white-box first).
@@ -133,6 +147,9 @@ Runs analysers and AI assistance.
   Adapters shell out to the tool, parse its output into a normalised `RawFinding`.
 - Every run is guard-checked and audited.
 - `LLMProvider` interface for AI assistance: structured-output requests, prompts versioned, a fake provider for tests. **AI output is advisory** and cannot change finding state.
+  - **Providers:** `FakeProvider` (tests) and `ManualProvider` (initial real provider). `ManualProvider` renders a prompt file, the researcher runs it in
+    Claude Code under their existing subscription, saves the response file, and the tool validates it against the schema and records provenance.
+    It makes no network calls. Claude Pro is not assumed to include API access. API-backed or local-runtime providers are added only with the researcher's explicit approval.
 
 ### `findings`
 The evidence and verification workflow.
@@ -149,11 +166,33 @@ Produces report **drafts**.
 - Output is a local file/preview. **There is intentionally no submit/send code**, and a test guards this.
 
 ### `organisations`
-Who to report to, and what happened.
+Recognition intelligence: whom to report to, what they promise, what they actually do, and what happened.
+Research starts in Phase 0 (manual, public sources); see [docs/schemas/organisation.md](docs/schemas/organisation.md).
 
-- `Organisation` with security contact, disclosure/VDP/bounty details, safe-harbour notes, recognition policy.
-- Outcome tracking: acknowledged, triaged, accepted, fixed, CVE assigned, rejected, duplicate.
-- Researcher recognition ledger.
+- `Organisation` record: official disclosure policy, recognition mechanisms (commitments), previous researcher acknowledgements (evidence),
+  permitted assets, prohibited activities, reporting procedures, responsiveness evidence, blockers, and **policy verification dates**.
+  Every claim carries a source URL, retrieval date and quote; unknown is distinct from zero.
+- **Verification lifecycle:** `draft -> verified` (human only) `-> stale` (automatic after `max_age_days`, default 180).
+- **Scoring** (`organisations.scoring`, [docs/recognition-scoring.md](docs/recognition-scoring.md)): pure, versioned functions producing four independent,
+  explainable sub-scores: *explicit recognition commitment*, *evidence of actual recognition*, *authorised research opportunity*, *reporting and triage
+  transparency*; plus unscored **blockers**. Draft/stale records score zero and are flagged.
+- **Shortlist builder:** gates on verified, non-stale, no blockers and an authorised-opportunity threshold; ordering uses researcher-chosen,
+  recorded weights. Output is a **reading list with explanations**, not a target list.
+- Outcome tracking (Phase 10): acknowledged, triaged, accepted, fixed, CVE assigned, rejected, duplicate; recognition ledger; recalibration of the rubric.
+- **Boundary:** this module has no code that creates scope manifests, calls the guard, triggers discovery or contacts anyone (test-enforced).
+  A human reviews policy and scope, then writes the manifest.
+
+### `evaluation`
+Measures whether the approach works. Consumes `corpus`, `patterns`, `discovery`, `analysis`.
+
+- **Benchmark**: curated vulnerable/fixed cases (ground-truth location, CWE, quality tier, `dev`/`test` split by repository), versioned and referenced by URL + commit hash.
+- **Harness**: runs detectors and baselines over the benchmark under ScopeGuard (basis `public-open-source`), records tool versions, rule hashes and config for reproducibility.
+- **Metrics**: precision, recall, F1, false-positive rate, paired accuracy (flags vulnerable *and* quiet on fixed), findings per kLOC on clean code,
+  top-k hit rate, review effort; Wilson confidence intervals on every proportion.
+- **Cross-repository transfer**: patterns built from `dev` cases in one repository evaluated on `test` cases in *other* repositories, with leakage exclusions.
+- **Baselines**: stock Semgrep rulesets; a naive snippet matcher; Semgrep with pattern-generated rules. Additional tools only with licence confirmation and approval.
+- **AI evaluation** (Phase 7): no-AI vs AI-assisted conditions, with model identity recorded and a training-data contamination caveat.
+- The sealed `test` split is used only for reported evaluations, never for iterating on patterns or detectors.
 
 ### `storage`
 Persistence.
@@ -172,9 +211,23 @@ Advisory --< AdvisoryAlias
 Advisory --< AffectedRange --< FixReference
 Advisory >-- Cwe
 
-VulnFixPair  (Advisory, repo, vulnerable_commit, fixed_commit, diff, language)
-RootCause    (VulnFixPair, cwe, construct, missing_control, fix_idiom, confidence)
-Pattern      (RootCause*, language, detection_hints, status)          * one or more
+VulnFixPair  (Advisory, repo, vulnerable_commit, fixed_commit, diff, language,
+              root_cause_notes, labelled_location, quality_tier A|B|C, split dev|test, label_provenance)
+RootCause    (VulnFixPair, cwe, violated_invariant, missing_control, confidence)
+Pattern      (RootCause*, mechanism, invariant, preconditions, flow_model, missing_checks,
+              framework_variations, remediation_strategies, counter_examples,
+              provenance, confidence, status)                             * one or more
+Detector     (Pattern, kind semgrep|query|ai-assisted, artifact_hash, evaluation_results)
+
+BenchmarkCase (VulnFixPair, version)        EvaluationRun (benchmark_version, tool_versions, rule_hashes,
+                                                           metrics_with_CIs, split, created_at)
+
+Organisation (identity, policy_sources, disclosure_policy, verification{status, verified_by, verified_on})
+ |--< RecognitionMechanism (type, commitment explicit|discretionary|none|unknown, source_url, quote)
+ |--< PriorAcknowledgement (kind, url, published_on, credited_as, independent)
+ |--< PermittedAsset / ProhibitedActivity (quote, source_url)
+ |--< ReportingChannel, ResponsivenessEvidence, Blocker (override: human only)
+ |--< ScoreSnapshot (rubric_version, four sub-scores, per-criterion contributions)  -- derived
 
 ScopeManifest (target, basis, evidence_url, expiry, allowlists, limits)
 Target        (ScopeManifest, repo/host)
@@ -190,6 +243,22 @@ Outcome      (Report, status, date, notes, recognition)
 AuditEvent   (actor, action, target, decision, reason, at)   -- append-only
 ```
 
+### 5.1 Pattern anatomy (security invariants, not snippets)
+
+Illustrative, for a path-traversal pattern:
+
+| Field | Example |
+|---|---|
+| Mechanism | Attacker-controlled path component reaches a filesystem operation without containment to an intended base directory |
+| Security invariant | After normalisation, the resolved path is inside the base directory *before* any open/read/write/extract |
+| Preconditions | Attacker controls the name; process can read/write the target; no chroot/sandbox; reachable from an external entry point |
+| Source / sink / sanitiser | Sources: request params, archive entry names. Sinks: `open`, `send_file`, archive extract. Sanitisers: resolve-then-check-prefix; allowlist of names |
+| Missing check | Containment check absent, or performed *before* normalisation (check-then-resolve) |
+| Framework variations | Flask `send_file` vs Django `FileResponse` vs `tarfile.extractall` vs `zipfile`: different sources/sinks, same invariant |
+| Remediation strategies | (1) resolve then verify prefix; (2) reject separators / use an ID-to-path map; (3) use the library's safe-extract filter, with trade-offs |
+| Counter-examples | Path built only from a server-side constant; allowlist lookup before use |
+| Examples | Linked corpus pairs (illustration and tests, not the definition) |
+
 Provenance is first-class: every pattern links back to the advisories and commits it came from, and
 every finding links to the pattern, target manifest and evidence that justify it.
 
@@ -204,6 +273,9 @@ target enters the system. It records:
 - **Why we may**: basis (`public-open-source`, `bug-bounty-program`, `written-permission`) plus an
   evidence URL/reference.
 - **Limits**: forbidden actions, rate limit, whether active testing is allowed, **expiry date**.
+- **Policy link**: `organisation_id` and `policy_verified_on` (copied from the human-verified organisation record).
+  For `bug-bounty-program` and `written-permission` bases the guard denies when the policy verification is older than the
+  configured maximum (default 180 days). The guard reads only the manifest; `core` never imports `organisations`.
 
 ### 6.2 ScopeGuard
 
@@ -228,6 +300,12 @@ ScopeGuard.check(target, action) -> Decision(allow | deny, reason)
   LLM output is schema-validated and cannot invoke tools or change state.
 - **Untrusted code is never executed on the host.** Any reproduction runs in an isolated
   sandbox (Phase 8). Static analysis reads files; it does not build or run them.
+- **Recognition scores never grant or influence authorisation.** ScopeGuard does not read scores, `discovery` cannot import
+  `organisations`, and the scoring module has no code that creates manifests, triggers scans or contacts anyone. A human
+  reviews the policy and scope, then writes the manifest. Recognition is a reading-list input only and never relaxes the
+  evidence or human-verification gates.
+- **Organisation research is passive:** public official sources only, read by a human; no contact, no probing, no authenticated areas.
+  Prior-acknowledgement entries record only publicly published handles and URLs (no profiling of individuals).
 - **Sensitive data hygiene:** evidence, clones and scan output live in git-ignored directories.
   Nothing from unpublished findings is sent to external services without per-target opt-in.
 
@@ -267,7 +345,12 @@ Every transition emits a `StateEvent` and an `AuditEvent`.
 | PostgreSQL | Relational integrity, JSONB for raw advisories, pgvector option | SQLite (too limited for later needs) |
 | No database in Phase 1 | Keep the safety core dependency-free and fast to test | - |
 | Shell out to scanners | Tools are standalone binaries; avoids coupling to internals | Python bindings |
-| Provider-agnostic AI interface | No provider is chosen; allows fake provider in tests; avoids lock-in and surprise cost | Hard-wire one SDK |
+| Provider-agnostic AI interface + `ManualProvider` | No API access assumed; Claude Code (existing subscription) is used by hand via prompt/response files; fake provider for tests; no surprise cost | Hard-wire one SDK |
+| Patterns as invariants; detectors derived | Generalises across frameworks, enables counter-examples and measured detectors; snippet matching alone is brittle | Store code snippets / rules as the pattern |
+| Dedicated `evaluation` module and sealed test split | Claims about the approach must be measurable against Semgrep and a naive baseline; prevents leakage and overfitting | Ad-hoc manual checks |
+| Small curated corpus first (50-100) | Label quality matters more than volume; avoids training/evaluating on poorly understood records | Bulk ingest of all advisories |
+| Organisation research in Phase 0; `organisations` below `discovery` | Recognition is a project goal; the layering makes it structurally impossible for scores to drive scanning | Organisation DB deferred to Phase 10 |
+| Four separate, explainable sub-scores; human review before any manifest | Transparent and gameable-resistant; avoids an opaque single number silently choosing targets | Single composite score; automatic target selection |
 | FastAPI + Next.js (later) | Typed API, OpenAPI client generation | Flask/Django |
 | ruff + pytest | One fast lint/format tool; de-facto test framework | black+flake8+isort |
 | Private GitHub repo | Research may contain sensitive unpublished findings | Public from start |
@@ -280,6 +363,12 @@ Every transition emits a `StateEvent` and an `AuditEvent`.
   discovery finds known weaknesses and does not flag fixed code.
 - **Safety tests are first-class:** ScopeGuard table tests, illegal state transitions, "reporting has
   no submission code", import-direction check.
+- **Recognition scoring tests:** each rubric criterion adds exactly its points; caps/saturation; unknown vs zero; draft and stale records
+  score zero; blockers exclude; monotonicity; and a guardrail test that `organisations.scoring` contains no manifest-creation, guard-widening or discovery code.
+- **Pattern validation tests:** patterns lacking mechanism, invariant, remediation, provenance or counter-examples are rejected; patterns cannot cite `test`-split cases.
+- **Evaluation tests:** metric functions on synthetic confusion matrices (including zero denominators), confidence intervals, split determinism,
+  no repository in both splits, reproducible harness runs on tiny seeded fixture repos.
+- **AI tests:** fake provider for determinism; manual-provider response validation including malformed and adversarial (prompt-injected) content.
 - `integration` marker for tests needing PostgreSQL or installed scanners; skipped by default.
 - Targets for CI: `ruff check`, `ruff format --check`, `pytest` on every push.
 
@@ -291,5 +380,5 @@ Every transition emits a `StateEvent` and an `AuditEvent`.
 
 ## 11. Open questions
 
-See "Open decisions" in [PROJECT_PLAN.md](PROJECT_PLAN.md): licence, AI provider, first
-ecosystem, container runtime, git library.
+See "Open decisions" in [PROJECT_PLAN.md](PROJECT_PLAN.md): pilot organisation list, rubric weights and thresholds, licence,
+AI provider beyond the manual workflow (approval required), first ecosystem, container runtime, git library, extra baseline tools.

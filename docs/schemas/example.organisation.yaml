@@ -1,0 +1,77 @@
+# PLACEHOLDER EXAMPLE - fictional organisation, not real data. Schema preview v0.
+# Real researched records go in research/organisations/<id>.yaml (see docs/schemas/organisation.md).
+
+identity:
+  id: example-org
+  name: Example Open Source Project
+  kind: open-source-project
+  homepage: https://example.org
+  ecosystems: [python]
+
+policy_sources:
+  - kind: security_policy
+    url: https://example.org/SECURITY.md
+    retrieved_on: 2026-01-01
+    content_sha256: null
+
+disclosure_policy:
+  policy_url: https://example.org/SECURITY.md
+  coordinated_disclosure: yes
+  disclosure_window_days: 90
+  public_disclosure_permitted: conditional
+  safe_harbour: explicit
+  safe_harbour_quote: "We will not pursue legal action against good-faith research."
+  requires_nda: no
+
+recognition_mechanisms:
+  - type: advisory_credit
+    commitment: explicit
+    conditions: "valid, previously unreported issues"
+    opt_out_of_credit: yes
+    source_url: https://example.org/SECURITY.md
+    quote: "Reporters are credited in the published advisory unless they ask not to be."
+    retrieved_on: 2026-01-01
+  - type: bounty
+    commitment: none
+    source_url: https://example.org/SECURITY.md
+    retrieved_on: 2026-01-01
+
+prior_acknowledgements:
+  - kind: advisory_credit
+    url: https://example.org/advisories/EX-2025-001
+    published_on: 2025-06-10
+    credited_as: "example-handle"
+    subject: EX-2025-001
+    independent: true          # also listed in the GHSA credits
+    observed_on: 2026-01-01
+
+permitted_assets:
+  - asset: https://github.com/example/example-lib
+    mode: whitebox
+    quote: "Source code analysis of this repository is welcome."
+    source_url: https://example.org/SECURITY.md
+
+prohibited_activities:
+  - activity: denial-of-service
+    quote: "Do not perform denial-of-service testing."
+    source_url: https://example.org/SECURITY.md
+  - activity: testing-production-data
+    source_url: https://example.org/SECURITY.md
+
+reporting:
+  channels:
+    - kind: github-advisory
+      address_or_url: https://github.com/example/example-lib/security/advisories/new
+      encrypted: true
+  response_targets: {ack_days: 5, triage_days: 14, fix_days: unknown}
+
+responsiveness_evidence: []
+
+blockers: []
+
+verification:
+  status: draft                # a human sets "verified" after reading the policy end to end
+  verified_by: null
+  verified_on: null
+  max_age_days: 180
+  notes: "Example only."
