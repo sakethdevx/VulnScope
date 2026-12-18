@@ -51,7 +51,7 @@ These are hard design constraints, not optional settings:
 |---|---|
 | Testing only with authorisation | Every target needs an expiring **scope manifest** (see [`scopes/example.scope.yaml`](scopes/example.scope.yaml)). No manifest, expired manifest or out-of-scope request means the operation is refused (*default deny*). |
 | No automatic testing of external sites | Nothing contacts a target unless a researcher explicitly starts a run against an in-scope target. There is no crawling, scanning-by-default or "discovery" of targets. |
-| No automatic report submission | The reporting module produces **drafts only**. A test guards against submission code appearing in it. |
+| No automatic report submission | The reporting module produces **drafts only**. A static test (`tests/test_package.py`) fails if a `reporting` module is named like `submit`/`send`, or imports network, email, subprocess or dynamic-import facilities. This is a tripwire, not proof: it does not catch every way of sending data, so code review still applies. |
 | Evidence required | A finding cannot advance past *candidate* without attached evidence. |
 | Human verification required | A finding cannot be marked verified, or have a report drafted, without an explicit human sign-off recorded in the audit log. |
 | Auditability | Scope decisions, analyser runs and state transitions are written to an append-only audit log. |
@@ -120,9 +120,10 @@ VulnScope/
 ├── PROJECT_PLAN.md        Development phases and exit criteria
 ├── ARCHITECTURE.md        System design, modules, data model, security model
 ├── CONTRIBUTING.md        Conventions: style, testing, commits, review
+├── SECURITY.md            How to report a vulnerability in VulnScope itself (contact TBD)
 ├── pyproject.toml         Packaging and tooling config (no runtime deps yet)
 ├── scopes/                Target authorisation manifests (only the example is committed)
-├── research/organisations/  Manually researched, human-verified organisation records
+├── research/organisations/  Manually researched, human-verified organisation records (+ template, pilot workflow)
 ├── src/vulnscope/         Application package
 │   ├── core/              Config, ScopeGuard, audit log, finding state machine
 │   ├── intel/             OSV / GHSA / NVD / CWE collectors
@@ -138,9 +139,10 @@ VulnScope/
 │   └── api/               FastAPI layer
 ├── tests/                 Unit tests (mirrors src/ layout)
 └── docs/
-    ├── schemas/           Organisation record schema + example
-    ├── recognition-scoring.md   Scoring rubric (v0 draft)
-    └── adr/               Architecture decision records
+    ├── organisation-research-protocol.md   Manual research procedure
+    ├── recognition-scoring.md   Scoring rubric (v0.1 draft)
+    ├── schemas/           Organisation record schema + fictional example
+    └── adr/               Architecture decision records (0001: modular monolith)
 ```
 
 A `frontend/` directory will be added in Phase 11. Runtime data (`data/`,
@@ -152,12 +154,12 @@ or unpublished findings.
 Requires Python 3.11 or newer and Git. Nothing else needs to be installed yet.
 
 ```bash
-git clone <repo-url> VulnScope && cd VulnScope
+git clone https://github.com/sakethdevx/VulnScope.git && cd VulnScope
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"      # installs pytest, pytest-cov, ruff only
 
-pytest                       # foundation smoke tests
+pytest                       # foundation smoke and documentation-consistency tests
 ruff check .                 # lint
 ruff format --check .        # formatting
 ```
@@ -169,8 +171,11 @@ ruff format --check .        # formatting
 | [PROJECT_PLAN.md](PROJECT_PLAN.md) | Phases, deliverables, exit criteria, when each dependency arrives |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Module responsibilities, data flow, security model, decisions |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Conventions and workflow |
+| [SECURITY.md](SECURITY.md) | Reporting a vulnerability in VulnScope itself |
+| [docs/organisation-research-protocol.md](docs/organisation-research-protocol.md) | Step-by-step manual organisation research |
 | [docs/schemas/organisation.md](docs/schemas/organisation.md) | Organisation record schema (preliminary) |
 | [docs/recognition-scoring.md](docs/recognition-scoring.md) | Transparent recognition scoring rubric (draft) |
+| [docs/adr/0001-modular-monolith-and-dependency-direction.md](docs/adr/0001-modular-monolith-and-dependency-direction.md) | Why a modular monolith, and the import rule |
 
 ## Roadmap
 

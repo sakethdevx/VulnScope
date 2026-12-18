@@ -1,40 +1,54 @@
-# PLACEHOLDER EXAMPLE - fictional organisation, not real data. Schema preview v0.
-# Real researched records go in research/organisations/<id>.yaml (see docs/schemas/organisation.md).
+# PLACEHOLDER EXAMPLE - fictional organisation (example.org is a reserved domain), NOT real data.
+# Schema v0.1 preview. Do not copy values from here into a real record.
+#
+# Conventions (see docs/schemas/organisation.md, "Value conventions"):
+#   tri-state fields: true | false | unknown   (never yes/no/on/off; never null)
+#   closed enums are lowercase; `absent` means "policy read in full, not there"; `unknown` means "not assessed"
+#   dates are ISO YYYY-MM-DD; null only where the schema says "nullable"
+#
+# Real researched records live in research/organisations/<id>.yaml and start as status: draft.
+# `blockers` is intentionally empty here; its item fields are documented in the schema.
+# `score_snapshot` is derived by the scoring engine and never appears in hand-written records.
 
 identity:
   id: example-org
   name: Example Open Source Project
   kind: open-source-project
   homepage: https://example.org
-  ecosystems: [python]
+  ecosystems:
+    - python
 
 policy_sources:
   - kind: security_policy
     url: https://example.org/SECURITY.md
-    retrieved_on: 2026-01-01
+    retrieved_on: 2026-12-18
     content_sha256: null
 
 disclosure_policy:
   policy_url: https://example.org/SECURITY.md
-  coordinated_disclosure: yes
+  coordinated_disclosure: true
   disclosure_window_days: 90
   public_disclosure_permitted: conditional
   safe_harbour: explicit
   safe_harbour_quote: "We will not pursue legal action against good-faith research."
-  requires_nda: no
+  requires_nda: false
+  requires_account_or_platform: false
 
 recognition_mechanisms:
   - type: advisory_credit
     commitment: explicit
     conditions: "valid, previously unreported issues"
-    opt_out_of_credit: yes
+    opt_out_of_credit: true
     source_url: https://example.org/SECURITY.md
     quote: "Reporters are credited in the published advisory unless they ask not to be."
-    retrieved_on: 2026-01-01
+    retrieved_on: 2026-12-18
   - type: bounty
-    commitment: none
+    commitment: absent
+    conditions: null
+    opt_out_of_credit: unknown
     source_url: https://example.org/SECURITY.md
-    retrieved_on: 2026-01-01
+    quote: null
+    retrieved_on: 2026-12-18
 
 prior_acknowledgements:
   - kind: advisory_credit
@@ -42,20 +56,22 @@ prior_acknowledgements:
     published_on: 2025-06-10
     credited_as: "example-handle"
     subject: EX-2025-001
-    independent: true          # also listed in the GHSA credits
-    observed_on: 2026-01-01
+    independent: true
+    observed_on: 2026-12-18
 
 permitted_assets:
   - asset: https://github.com/example/example-lib
     mode: whitebox
     quote: "Source code analysis of this repository is welcome."
     source_url: https://example.org/SECURITY.md
+    notes: null
 
 prohibited_activities:
   - activity: denial-of-service
     quote: "Do not perform denial-of-service testing."
     source_url: https://example.org/SECURITY.md
   - activity: testing-production-data
+    quote: "Do not access or modify production data."
     source_url: https://example.org/SECURITY.md
 
 reporting:
@@ -63,9 +79,21 @@ reporting:
     - kind: github-advisory
       address_or_url: https://github.com/example/example-lib/security/advisories/new
       encrypted: true
-  response_targets: {ack_days: 5, triage_days: 14, fix_days: unknown}
+  pgp_fingerprint: null
+  expected_content:
+    - affected version
+    - reproduction steps
+  language: en
+  response_targets:
+    ack_days: 5
+    triage_days: 14
+    fix_days: unknown
 
-responsiveness_evidence: []
+responsiveness_evidence:
+  - url: https://example.org/advisories/EX-2025-001
+    metric: days_from_report_to_fix
+    value: "21"
+    observed_on: 2026-12-18
 
 blockers: []
 
@@ -74,4 +102,6 @@ verification:
   verified_by: null
   verified_on: null
   max_age_days: 180
+  next_review_due: null        # derived once verified
+  prepared_with_ai: false
   notes: "Example only."

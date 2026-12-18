@@ -55,7 +55,8 @@ from modules below it, never above.
 
 `organisations` deliberately sits **below** `discovery`: discovery cannot import it, so a recognition
 score has no path into target selection or scanning. `reporting` may import it to read an organisation's
-reporting procedure. Modules in the same row do not import each other.
+reporting procedure. Modules in the same row do not import each other, with one exception: `storage` may
+import `core`. See [ADR 0001](docs/adr/0001-modular-monolith-and-dependency-direction.md).
 
 Rules of thumb:
 
@@ -64,25 +65,40 @@ Rules of thumb:
 - Anything that can reach a target or run a tool takes a `ScopeGuard` and uses it.
   This is enforced by construction (the guard is a required constructor argument) and
   by tests.
-- Import direction is checked by a test (planned in Phase 1).
+- Import direction is checked by a test (planned in Phase 1a).
 
 ## 3. System context
 
 ```
-                        +----------------------------+
- Public advisory APIs   |         VulnScope          |   Authorised targets
- (OSV, GHSA, NVD, CWE)  |                            |   (repos, later hosts)
-        |               |  intel -> corpus ->        |           ^
-        +-------------->|  patterns -> discovery ->  |-----------+
-                        |  analysis -> findings ->   |  only via ScopeGuard
- Git hosts (clone       |  reporting                 |
- fix commits) --------->|                            |--> report DRAFT (file)
-                        |  core: ScopeGuard, audit   |         |
-                        +-------------^--------------+         v
-                                      |                human researcher
-                               human researcher         reviews and submits
-                               (curates, verifies)      manually
+                          +---------------------------------------+
+ Public advisory APIs     |               VulnScope               |    Authorised targets
+ (OSV, GHSA, NVD, CWE)    |                                       |    (repos, later hosts)
+        |                 |  intel -> corpus -> patterns ->       |            ^
+        +---------------->|  discovery + analysis -> findings ->  |------------+
+ Git hosts (clone         |  reporting                            |   only via ScopeGuard
+ fix commits) ----------->|                                       |
+                          |  evaluation: benchmark, metrics,      |--> report DRAFT (file)
+                          |    baselines; reads corpus, patterns, |           |
+                          |    discovery and analysis             |           v
+                          |                                       |    human researcher
+ Public policy pages      |  organisations: policy records and    |    reviews and submits
+ (read by the human) -+   |    recognition scores (a reading      |    manually
+                      |   |    list only; NO path to discovery,   |
+                      v   |    ScopeGuard or scanning)            |
+ human researcher --------|>                                      |
+ (researches, curates,    |  core: ScopeGuard, audit log,         |
+  verifies, decides)      |    finding state machine              |
+                          +---------------------------------------+
 ```
+
+Notes on the diagram:
+
+- **Humans are inside the loops that matter.** The researcher enters and verifies organisation records, curates patterns,
+  verifies findings and submits reports themselves.
+- **`organisations` has inputs from the human and outputs back to the human** (explained shortlists). Its scores do not
+  flow to `discovery`, `analysis` or `ScopeGuard`; the layering in section 2 makes that import impossible.
+- **`evaluation` only reads** from the pipeline modules and runs them over the benchmark (public, already-fixed cases)
+  under ScopeGuard (basis `public-open-source`).
 
 Two classes of outbound network access exist and are kept apart:
 
@@ -163,7 +179,8 @@ Produces report **drafts**.
 
 - Report model + templates, adapted to the organisation's disclosure policy.
 - Pre-flight checklist (evidence, verification, scope valid, policy read, no secrets/PII).
-- Output is a local file/preview. **There is intentionally no submit/send code**, and a test guards this.
+- Output is a local file/preview. **There is intentionally no submit/send code.** A static tripwire test checks module names
+  and forbidden imports (network, email, subprocess, dynamic import); it is not proof, so reviewers must also look for sending code.
 
 ### `organisations`
 Recognition intelligence: whom to report to, what they promise, what they actually do, and what happened.
@@ -175,7 +192,8 @@ Research starts in Phase 0 (manual, public sources); see [docs/schemas/organisat
 - **Verification lifecycle:** `draft -> verified` (human only) `-> stale` (automatic after `max_age_days`, default 180).
 - **Scoring** (`organisations.scoring`, [docs/recognition-scoring.md](docs/recognition-scoring.md)): pure, versioned functions producing four independent,
   explainable sub-scores: *explicit recognition commitment*, *evidence of actual recognition*, *authorised research opportunity*, *reporting and triage
-  transparency*; plus unscored **blockers**. Draft/stale records score zero and are flagged.
+  transparency*; plus unscored **blockers**. Each dimension reports **raw points, assessed maximum and coverage** (unknown criteria
+  lower coverage, never raw). Draft/stale records are not scoreable and are flagged.
 - **Shortlist builder:** gates on verified, non-stale, no blockers and an authorised-opportunity threshold; ordering uses researcher-chosen,
   recorded weights. Output is a **reading list with explanations**, not a target list.
 - Outcome tracking (Phase 10): acknowledged, triaged, accepted, fixed, CVE assigned, rejected, duplicate; recognition ledger; recalibration of the rubric.
@@ -223,7 +241,7 @@ BenchmarkCase (VulnFixPair, version)        EvaluationRun (benchmark_version, to
                                                            metrics_with_CIs, split, created_at)
 
 Organisation (identity, policy_sources, disclosure_policy, verification{status, verified_by, verified_on})
- |--< RecognitionMechanism (type, commitment explicit|discretionary|none|unknown, source_url, quote)
+ |--< RecognitionMechanism (type, commitment explicit|discretionary|absent|unknown, source_url, quote)
  |--< PriorAcknowledgement (kind, url, published_on, credited_as, independent)
  |--< PermittedAsset / ProhibitedActivity (quote, source_url)
  |--< ReportingChannel, ResponsivenessEvidence, Blocker (override: human only)
@@ -293,7 +311,7 @@ ScopeGuard.check(target, action) -> Decision(allow | deny, reason)
 
 ### 6.3 Other controls
 
-- **No automatic submission:** `reporting` has no network code.
+- **No automatic submission:** `reporting` is designed to contain no sending code; a static tripwire test (module names and forbidden imports) and review enforce this.
 - **No secrets in code/logs:** `.env` is git-ignored; settings redact secret values when printing.
 - **Third-party code is data, not instructions:** repository contents and advisory text are untrusted
   input, especially when placed into LLM prompts (prompt injection). Prompts treat them as quoted data;
@@ -361,10 +379,10 @@ Every transition emits a `StateEvent` and an `AuditEvent`.
 - **No live network** in unit tests: recorded fixtures for advisory APIs; mocked subprocesses for tools.
 - **Seeded fixtures** (tiny vulnerable and fixed repos created during the test run) to measure that
   discovery finds known weaknesses and does not flag fixed code.
-- **Safety tests are first-class:** ScopeGuard table tests, illegal state transitions, "reporting has
-  no submission code", import-direction check.
-- **Recognition scoring tests:** each rubric criterion adds exactly its points; caps/saturation; unknown vs zero; draft and stale records
-  score zero; blockers exclude; monotonicity; and a guardrail test that `organisations.scoring` contains no manifest-creation, guard-widening or discovery code.
+- **Safety tests are first-class:** ScopeGuard table tests, illegal state transitions, the `reporting`
+  submission-code tripwire (static; module names and forbidden imports), import-direction check.
+- **Recognition scoring tests:** each rubric criterion adds exactly its points; caps/saturation; unknown lowers coverage but not raw points; draft and stale records
+  are not scoreable; blockers exclude; monotonicity; and a guardrail test that `organisations.scoring` contains no manifest-creation, guard-widening or discovery code.
 - **Pattern validation tests:** patterns lacking mechanism, invariant, remediation, provenance or counter-examples are rejected; patterns cannot cite `test`-split cases.
 - **Evaluation tests:** metric functions on synthetic confusion matrices (including zero denominators), confidence intervals, split determinism,
   no repository in both splits, reproducible harness runs on tiny seeded fixture repos.

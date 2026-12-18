@@ -13,6 +13,7 @@ Conventions: **Tests** means unit tests are part of the deliverable, not a follo
 |---|---|
 | 0.1 | Initial plan (Phases 0-12). |
 | 0.2 | Review feedback incorporated: (1) organisation/recognition research starts in Phase 0; (2) patterns capture security invariants, not snippets; (3) dedicated evaluation framework with benchmark and Semgrep baseline; (4) AI evaluation, manual Claude Code workflow, no paid API without approval; (5) corpus starts at 50-100 curated pairs; (6) transparent recognition scoring that never selects targets. Phase numbers are unchanged; Phases 1 and 5 gained sub-phases (1a/1b, 5a/5b). |
+| 0.2.1 | Phase 0 audit cleanup (documentation and foundation only; no roadmap change): standalone research protocol and record template; consistent tri-state YAML convention (`true`/`false`/`unknown`) with Phase 1b validation requirements; schema/example alignment; rubric v0.1 (bounty criterion A6, normalisation by raw/assessed maximum/coverage, C4 defined); anchored `.gitignore`; `SECURITY.md`; ADR 0001; strengthened submission tripwire test; documentation-consistency tests. |
 
 ## Project priorities (in order)
 
@@ -30,7 +31,8 @@ Conventions: **Tests** means unit tests are part of the deliverable, not a follo
 
 Foundation (done):
 - README, PROJECT_PLAN, ARCHITECTURE, CONTRIBUTING, `.gitignore`, `.editorconfig`, `pyproject.toml`
-- Package skeleton with documented empty modules; example scope manifest; smoke tests
+- Package skeleton with documented empty modules; example scope manifest; smoke and documentation-consistency tests
+- `SECURITY.md` (contact still to be provided by the maintainer), ADR 0001 (modular monolith and dependency direction)
 - Git repository and private GitHub repository
 
 Recognition intelligence (new in 0.2):
@@ -38,11 +40,13 @@ Recognition intelligence (new in 0.2):
   [`example.organisation.yaml`](docs/schemas/example.organisation.yaml). Records: official disclosure policy,
   recognition mechanisms, previous researcher acknowledgements, permitted assets, prohibited activities,
   reporting procedures, policy verification dates.
-- **Recognition scoring rubric v0** - [`docs/recognition-scoring.md`](docs/recognition-scoring.md): four separate
+- **Recognition scoring rubric v0.1** - [`docs/recognition-scoring.md`](docs/recognition-scoring.md): four separate
   dimensions (explicit commitment, evidence of actual recognition, authorised opportunity, reporting/triage
   transparency), blockers, and a shortlist procedure that requires human review.
-- **Manual research protocol:** public official sources only, every claim sourced and quoted, unknown != zero,
-  no contact with organisations, no testing. Records live in `research/organisations/` (empty for now).
+- **Manual research protocol** - [`docs/organisation-research-protocol.md`](docs/organisation-research-protocol.md): acceptable sources,
+  step-by-step procedure, source-conflict handling, evidence recording, verification rules and a review checklist. Public official sources
+  only, every claim sourced and quoted, unknown != zero, no contact with organisations, no testing. Records and the blank template live in
+  [`research/organisations/`](research/organisations/README.md) (no records yet).
 - **Pilot:** research **5-10 organisations** by hand with the researcher, to test whether the schema captures
   what matters and whether the rubric matches the researcher's judgement. *The researcher chooses the list; no
   organisation data is invented or guessed.*
@@ -81,14 +85,16 @@ Split into two reviewable sub-phases. Both are pure Python with no database.
 
 **Goal:** make the Phase 0 research machine-checkable and the scoring reproducible.
 
-- Pydantic models and YAML loader/validator for organisation records (from the reviewed Phase 0 schema)
+- Pydantic models and YAML loader/validator for organisation records (from the reviewed Phase 0 schema), implementing the
+  validation requirements in [`docs/schemas/organisation.md`](docs/schemas/organisation.md): strict tri-state (`true`/`false`/`unknown`),
+  a YAML loader that rejects `yes`/`no`/`on`/`off`, closed enums, cross-field rules
 - Staleness computation (`verified` -> `stale` after `max_age_days`); only human actors may verify
 - **Scoring engine** (`organisations.scoring`): pure functions implementing the rubric; versioned; returns
   per-criterion contributions with source URLs and quotes, "unknown" distinct from zero, blockers separate
 - **Shortlist builder:** gates (verified, not stale, no blockers, authorised-opportunity threshold), user-chosen
   weights stored with each run, output is a *reading list with explanations*
-- **Tests:** each criterion adds exactly its points; caps and saturation; unknown handling; draft/stale records score
-  zero and are flagged; blockers exclude; monotonicity property test; **guardrail test: the scoring module has no code
+- **Tests:** each criterion adds exactly its points; caps and saturation; unknown reduces coverage but not raw points; the documented
+  normalisation example holds; dimension maxima sum to 100; draft/stale records are not scoreable and are flagged; blockers exclude; monotonicity property test; **guardrail test: the scoring module has no code
   path that creates manifests, calls ScopeGuard to widen scope, or triggers discovery**
 
 **Dependencies introduced:** none beyond Phase 1a.

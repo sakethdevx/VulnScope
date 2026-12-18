@@ -9,7 +9,7 @@ every change, including those written with AI assistance.
    `ScopeGuard` and check it. No exceptions, no global bypass flags.
 2. **No automatic external testing.** Tests and examples must never contact third-party sites or
    endpoints. Use local fixtures and local test servers.
-3. **No automatic report submission.** Nothing in `reporting` (or elsewhere) may send a report.
+3. **No automatic report submission.** Nothing in `reporting` (or elsewhere) may send a report. The tripwire test in `tests/test_package.py` helps, but it is not proof; reviewers must check.
 4. **Evidence and human verification.** Do not add shortcuts around the finding state machine.
 5. **No secrets or real findings in git.** No API keys, tokens, real scope manifests, evidence
    files, cloned third-party code, or unpublished vulnerability details. Check `git status` before committing.
@@ -111,7 +111,7 @@ Changing a rule in section 1 requires an explicit ADR and review.
 - Only analyse software you are authorised to analyse; record the basis in a scope manifest.
 - Do not publish exploit details before the organisation has had reasonable time to fix, per their policy.
 - Keep reports accurate, polite and evidence-based. Do not overstate severity. Do not report unverified findings.
-- If you find a vulnerability in VulnScope itself, report it privately to the maintainer rather than opening a public issue.
+- If you find a vulnerability in VulnScope itself, follow [SECURITY.md](SECURITY.md) and do not open a public issue. (The private contact there is still to be provided by the maintainer.)
 
 ## 10. Working with AI assistance (e.g. Claude Code)
 

@@ -8,6 +8,16 @@ version = "0.0.1"
 description = "AI-powered Vulnerability Intelligence & Discovery Platform for authorised security research."
 readme = "README.md"
 requires-python = ">=3.11"
+keywords = ["security", "vulnerability-research", "static-analysis", "responsible-disclosure"]
+# Deliberately unset (not yet decided by the project owner): `license` and `authors`.
+# See PROJECT_PLAN.md "Open decisions". Do not add placeholder values.
+classifiers = [
+    "Development Status :: 1 - Planning",
+    "Intended Audience :: Information Technology",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Private :: Do Not Upload",  # stops accidental publication to PyPI while the repo is private
+]
 # Runtime dependencies are added phase by phase, only when first needed.
 # See PROJECT_PLAN.md for which phase introduces which dependency.
 dependencies = []
@@ -18,6 +28,11 @@ dev = [
     "pytest-cov>=5",
     "ruff>=0.6",
 ]
+
+[project.urls]
+Repository = "https://github.com/sakethdevx/VulnScope"
+Documentation = "https://github.com/sakethdevx/VulnScope/blob/main/README.md"
+Issues = "https://github.com/sakethdevx/VulnScope/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/vulnscope"]

@@ -1,4 +1,11 @@
-# Example authorisation manifest (SCHEMA PREVIEW - not yet enforced; see PROJECT_PLAN.md Phase 1).
+# Example authorisation manifest (SCHEMA PREVIEW - not yet enforced; see PROJECT_PLAN.md Phase 1a).
+#
+# FICTIONAL: example.org is a reserved domain; nothing here authorises anything.
+# Dates are illustrative and relative to 2026-12-18 (the date this example was last refreshed):
+#   - recorded_on / policy_verified_on are the day the human read the policy
+#   - expires_on is ~90 days later; the policy-age limit (default 180 days) and the expiry
+#     are still enforced as designed, so a COPY of this file must use real dates.
+#   - Real manifests set `recorded_on` and `policy_verified_on` to the day of the human's review.
 #
 # Every target VulnScope analyses must be described by a manifest like this.
 # No manifest, an expired manifest, or an out-of-scope request => the operation is refused.
@@ -13,10 +20,10 @@ authorisation:
   basis: public-open-source      # public-open-source | bug-bounty-program | written-permission
   evidence_url: https://example.org/SECURITY.md   # policy / programme page / permission record
   granted_by: "Example maintainers (via published security policy)"
-  recorded_on: 2026-01-01
-  expires_on: 2026-12-31         # manifests always expire
+  recorded_on: 2026-12-18
+  expires_on: 2027-03-18         # manifests always expire (here: 90 days after recorded_on)
   organisation_id: example-org   # links to a human-verified organisation record (docs/schemas/organisation.md)
-  policy_verified_on: 2026-01-01 # copied from that record; guard denies if too old (default 180 days)
+  policy_verified_on: 2026-12-18 # copied from that record; guard denies if too old (default 180 days)
 
 scope:
   repositories:                  # whitebox: what may be cloned and analysed
