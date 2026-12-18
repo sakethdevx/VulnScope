@@ -1,5 +1,5 @@
 # DRAFT research record - NOT verified, NOT an authorisation. See verification.notes.
-# Prepared with AI assistance on 2026-12-18 from the two official pages in policy_sources.
+# Prepared with AI assistance; pages read 2026-12-18 (first pass and a reconciliation pass).
 # Every quote below was read by an AI assistant and has NOT been re-checked by a human.
 # The original prose draft is research/organisations/paytm.md (unchanged).
 
@@ -15,6 +15,14 @@ policy_sources:
     url: https://bugbounty.paytm.com/
     retrieved_on: 2026-12-18
     content_sha256: null
+  - kind: bounty_program           # scope page
+    url: https://bugbounty.paytm.com/scope/
+    retrieved_on: 2026-12-18
+    content_sha256: null
+  - kind: bounty_program           # report form page (read as text only; nothing submitted)
+    url: https://bugbounty.paytm.com/report/
+    retrieved_on: 2026-12-18
+    content_sha256: null
   - kind: hall_of_fame
     url: https://bugbounty.paytm.com/hof/
     retrieved_on: 2026-12-18
@@ -25,10 +33,10 @@ disclosure_policy:
   coordinated_disclosure: unknown
   disclosure_window_days: unknown
   public_disclosure_permitted: unknown       # wording recorded under prohibited_activities; enum mapping left to a human
-  safe_harbour: unknown                      # AI read found none; `absent` only after a human's complete read
+  safe_harbour: unknown                      # none found by two AI reads; `absent` only after a human's complete read
   safe_harbour_quote: null
   requires_nda: unknown                      # page says "You agree to keep any communication with Paytm private"; no NDA named
-  requires_account_or_platform: unknown      # reporting route is on /report, which was not read
+  requires_account_or_platform: unknown      # no account or login wording seen on the report page; "not seen" is not "false"
 
 recognition_mechanisms:
   - type: bounty
@@ -40,7 +48,7 @@ recognition_mechanisms:
     retrieved_on: 2026-12-18
   - type: other                    # digital certificate
     commitment: discretionary
-    conditions: "Issued when a bug does not warrant a bounty. Page describes a multi-level certificate scheme: Standard, Bronze, Silver, Gold, Platinum."
+    conditions: "Issued when a bug does not warrant a bounty. The page then says 'Our certification process is multi-leveled:' and lists Standard, Bronze, Silver, Gold, Platinum."
     opt_out_of_credit: unknown
     source_url: https://bugbounty.paytm.com/
     quote: "In situations where a bug does not warrant a bounty, we may issue a digital certificate."
@@ -54,24 +62,35 @@ recognition_mechanisms:
     retrieved_on: 2026-12-18
 
 # Evidence exists but cannot be expressed: https://bugbounty.paytm.com/hof/ groups named entries
-# under year headings only (2026: 2, 2025: 1, 2024: 1, 2021: 3, 2020: 3, 2019: 3, 2018: 6, 2017: 15),
-# with no full date and no subject, and the schema requires both. See verification.notes and
-# docs/phase0-pilot-findings.md. [] here does not mean "none".
+# under year headings only (2026: 2, 2025: 1, 2024: 1, 2021: 3, 2020: 3, 2019: 3, 2018: 6, 2017: 15;
+# 34 in total; none for 2022 or 2023), with no date more specific than the year and no subject,
+# and the schema requires both. See verification.notes and docs/phase0-pilot-findings.md.
+# [] here does not mean "none".
 prior_acknowledgements: []
 
-# The in-scope asset list is not on the cited page; it is behind the /scope link, which was not read.
-# [] here does NOT mean "no assets".
+# Not recorded as structured entries: the schema requires a testing `mode` (whitebox | blackbox)
+# and the policy states none, so recording one would be an inference. The domain list from the
+# scope page is kept verbatim in verification.notes. [] does NOT mean "no assets".
 permitted_assets: []
 
 prohibited_activities:
   - activity: testing-accounts-not-owned
     quote: "Only target your own accounts in the process of investigating any bugs/findings."
     source_url: https://bugbounty.paytm.com/
+  - activity: accessing-other-users-accounts
+    quote: "Don't target, attempt to access, or otherwise disrupt the accounts of other users."
+    source_url: https://bugbounty.paytm.com/
+  - activity: privacy-violation-data-destruction-or-disruption
+    quote: "Don't violate the privacy of other users, destroy data, disrupt our services, etc."
+    source_url: https://bugbounty.paytm.com/
+  - activity: social-engineering-spam-ddos-physical-attacks
+    quote: "Don't target our physical security measures, or attempt to use social engineering, spam, distributed denial of service (DDOS) attacks, etc."
+    source_url: https://bugbounty.paytm.com/
   - activity: proceeding-after-system-access
     quote: "In case you find a severe vulnerability that allows system access, you must not proceed further."
     source_url: https://bugbounty.paytm.com/
   - activity: third-party-disclosure
-    quote: "Disclosing bugs to a party other than Paytm is forbidden [...]"
+    quote: "Disclosing bugs to a party other than Paytm is forbidden, all bug reports are to remain at the reporter and Paytm's discretion."
     source_url: https://bugbounty.paytm.com/
   - activity: breach-of-confidentiality
     quote: "Bug disclosure communications with Paytm's Security Team are to remain confidential."
@@ -83,7 +102,7 @@ prohibited_activities:
     quote: "Exploiting or misusing the vulnerability for your own or others' benefit will automatically disqualify the report."
     source_url: https://bugbounty.paytm.com/
   - activity: automated-scanner-reports-excluded
-    quote: "Automated scanner-generated reports"
+    quote: "Automated scanner-generated reports."
     source_url: https://bugbounty.paytm.com/
   - activity: testing-staging-dev-qa
     quote: "Staging, dev and QA environments are not eligible for bug bounty unless there is a some server level issues like RCE, SQL Injection etc."
@@ -94,14 +113,21 @@ prohibited_activities:
 
 reporting:
   channels:
-    - kind: other
-      address_or_url: unknown      # the body of the cited page has no report instructions; its navigation links to /report, which was not read
-      encrypted: unknown
-  pgp_fingerprint: null
-  expected_content:
+    - kind: form
+      address_or_url: https://bugbounty.paytm.com/report/
+      encrypted: unknown           # a PGP public key is offered (see notes) but the page does not say where to send PGP-encrypted material
+  pgp_fingerprint: null            # no fingerprint is printed on the report page; the key file it links to was not read
+  expected_content:                # form labels as printed; required status is from asterisks in the converted page
+    - "Reporter Name (required)"
+    - "Reporter Email (required)"
+    - "Bug Type (required)"
+    - "Bug Title (required)"
+    - "Bug Description (required)"
+    - "Steps to Reproduce (required)"
+    - "Domain / Subdomain (required)"
     - "sufficient information including a proof of concept screenshot, video, or code snippet where needed"
   language: en
-  response_targets:
+  response_targets:                # guidance exists but names no stage: see notes
     ack_days: unknown
     triage_days: unknown
     fix_days: unknown
@@ -119,22 +145,41 @@ verification:
   prepared_with_ai: true
   notes: |
     DRAFT. Not verified. Does not authorise any testing. Quotes were read by an AI assistant and
-    must each be re-checked by a human against the live page.
-    Not read: the /scope page (the in-scope asset list), the /report page (submission route and any
-    account requirement). Both are linked from the policy page's navigation and are needed.
+    must each be re-checked by a human against the live page. Apostrophes in quotes may have been
+    normalised by the reading tool. The pages were read as converted markup, so script-rendered
+    content may be missing.
+    Reconciliation pass (2026-12-18): quotes matched the programme page, except (a) the
+    third-party-disclosure sentence, which was a fragment and is now the complete sentence, and
+    (b) the automated-scanner exclusion, which is under Exclusions and ends with a full stop. The
+    Rules bullets that were previously only paraphrased are now recorded verbatim.
+    Scope page (https://bugbounty.paytm.com/scope/), headed "Domains in Scope", verbatim as printed:
+    Paytm: *.paytm.com, *.paytm.in, *.mypaytm.com, paytmfoundation.org; Paytm Mall: *.paytmmall.com;
+    Paytm Money: *.paytmmoney.com; Paytm Insurance: *.paytminsurance.co.in; Paytm Payments:
+    *.paytmpayments.com; Creditmate: *.creditmate.in; Paytm Checkin: paytmcheckin.com.
+    The scope page has no application or store identifiers, no out-of-scope list, no scope-specific
+    rules and no wording on testing methods. The home page says only that reports must demonstrate
+    "a meaningful security impact on Paytm assets, systems, or customers".
+    Report page (https://bugbounty.paytm.com/report/), read as text, nothing submitted: a web form
+    titled "Report a Vulnerability". Required fields (asterisks): Reporter Name, Reporter Email, Bug
+    Type, Bug Title, Bug Description, Steps to Reproduce, Domain / Subdomain, Decode This, Decoded
+    Answer, Captcha. Optional: Reporter Virtual Payment Address (VPA), other bug type, Impact. No
+    account or login is stated. PGP wording: "Prefer PGP? please find our public key [here]" with a
+    link to a key file; no fingerprint is printed and the key was not read. Attachments: the page
+    asks for links to non-public files on the reporter's own storage rather than uploads. Response
+    guidance: "Please allow us up to 7 days to respond before sending another email on the matter."
+    This is advice about when to follow up, names no stage (acknowledgement, triage or fix), and
+    refers to email although the page offers a form, so it is not mapped to a response target.
+    Consent line on the form: "By submitting this form, you confirm that you have read and agree to
+    the official rules and terms of the Program."
+    Hall of Fame page intro: "On behalf of hundreds of millions of users, we would like to thank the
+    following people for contributing towards the security of Paytm:". Entries are names with
+    profile links and a year heading only. Names are not recorded here.
     That bugbounty.paytm.com is operated by the organisation itself has not been confirmed.
-    Hall of Fame (as displayed on 2026-12-18): entries by year 2026: 2, 2025: 1, 2024: 1,
-    2021: 3, 2020: 3, 2019: 3, 2018: 6, 2017: 15; no sections for 2022 or 2023; names with profile
-    links; no dates beyond the year and no subjects. Names are not recorded here.
     Observed but not representable in the schema: vulnerability category table (15 categories,
     including Prompt Injection); long exclusions list; first reporter only; reporter agrees to
     participate in testing the effectiveness of the countermeasure; reporter agrees to keep
     communications private; bounty amounts not negotiable.
-    Rules bullets that the AI read only paraphrased (no verbatim quote available, so not recorded
-    as prohibited_activities): do not violate other users' privacy, destroy data or disrupt
-    services; no social engineering, spam, DDoS or physical-security attacks; do not request
-    updates hourly; threatening disqualifies.
-    Conflict with VulnScope's design to decide on later: the artifact-destruction rule and the
-    "do not proceed further" rule.
-    The AI read found no safe-harbour wording, no response targets and no policy date.
+    Conflicts with VulnScope's design to decide on later: the artifact-destruction rule and the
+    "must not proceed further" rule.
+    No safe harbour, no response commitment and no policy date were found.
     Fields set to unknown or [] were "not found" or not assessed, not "absent".

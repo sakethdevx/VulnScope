@@ -1,8 +1,9 @@
 # DRAFT research record - NOT verified, NOT an authorisation. See verification.notes.
-# Prepared with AI assistance on 2026-12-18 from the one official page in policy_sources.
+# Prepared with AI assistance; pages read 2026-12-18 (first pass and a reconciliation pass).
 # Every quote below was read by an AI assistant and has NOT been re-checked by a human.
 # The original prose draft is research/organisations/impactguru.md (unchanged).
-# The page contains a shared test-portal credential. It is deliberately NOT recorded anywhere.
+# The bug-bounty page displays a shared test-portal credential. It is deliberately NOT recorded
+# anywhere, and nothing here uses or visits that portal.
 
 identity:
   id: impactguru
@@ -16,13 +17,17 @@ policy_sources:
     url: https://www.impactguru.com/bug-bounty
     retrieved_on: 2026-12-18
     content_sha256: null
+  - kind: hall_of_fame
+    url: https://www.impactguru.com/hall-of-fame
+    retrieved_on: 2026-12-18
+    content_sha256: null
 
 disclosure_policy:
   policy_url: https://www.impactguru.com/bug-bounty
   coordinated_disclosure: unknown
   disclosure_window_days: unknown
   public_disclosure_permitted: unknown       # wording recorded under prohibited_activities; enum mapping left to a human
-  safe_harbour: unknown                      # AI read found none; `absent` only after a human's complete read
+  safe_harbour: unknown                      # none found by two AI reads; `absent` only after a human's complete read
   safe_harbour_quote: null
   requires_nda: unknown                      # "bound by utmost confidentiality" is recorded; no separate NDA named
   requires_account_or_platform: unknown
@@ -30,43 +35,41 @@ disclosure_policy:
 recognition_mechanisms:
   - type: bounty
     commitment: discretionary
-    conditions: "Page also says (intro) 'we offer a monetary reward for all valid security issues based on the severity impact and complexity of the same'. Both statements are on the same page; no amount or range is published."
+    conditions: "The page's introduction also says 'To show our appreciation for the security researchers, we offer a monetary reward for all valid security issues based on the severity impact and complexity of the same'. Both statements are on the same page; no amount, range or currency is published."
     opt_out_of_credit: unknown
     source_url: https://www.impactguru.com/bug-bounty
     quote: "ImpactGuru provides rewards to vulnerability reporters at its discretion."
     retrieved_on: 2026-12-18
   - type: hall_of_fame
     commitment: discretionary      # human to decide: could be read as explicit-but-conditional; see conditions
-    conditions: "Promised 'along with monetary reward', and the reward itself is at ImpactGuru's discretion. The page links to a separate Hall of Fame page (https://www.impactguru.com/hall-of-fame) that has not been read."
+    conditions: "Promised 'along with' a monetary reward, and the reward itself is at ImpactGuru's discretion. The same page words it differently in the Targets-in-scope introduction: 'along with the monetary reward, the individual will be given a certificate and also a honourable mention in our Hall of Fame'. The quote is the Bounty-section wording."
     opt_out_of_credit: unknown
     source_url: https://www.impactguru.com/bug-bounty
     quote: "Along with monetary reward, the individual will also be given a certificate and an honourable mention in our Hall of Fame"
     retrieved_on: 2026-12-18
   - type: other                    # certificate
     commitment: discretionary      # same dependency as the Hall of Fame entry
-    conditions: "Certificate, promised in the same sentence as the Hall of Fame mention."
+    conditions: "Certificate, promised in the same sentence as the Hall of Fame mention (both wordings are given on the Hall of Fame entry)."
     opt_out_of_credit: unknown
     source_url: https://www.impactguru.com/bug-bounty
     quote: "Along with monetary reward, the individual will also be given a certificate and an honourable mention in our Hall of Fame"
     retrieved_on: 2026-12-18
 
-prior_acknowledgements: []         # NOT assessed: the separate Hall of Fame page has not been read; [] does not mean "none"
+# The separate Hall of Fame page is a real list (64 name entries, 2021 to 2026) but it groups
+# entries under quarter-range headings (newest: "July 2026 - September 2026", 4 entries; then
+# "April 2026 - June 2026", 1 entry) with no per-entry date, subject or award detail. The schema
+# requires a full published_on date and a subject, so nothing is recorded as structured entries
+# rather than inventing a date. [] does NOT mean "none". See verification.notes.
+prior_acknowledgements: []
 
-permitted_assets:
-  - asset: whitehat.impactguru.com
-    mode: blackbox
-    quote: "whitehat.impactguru.com"
-    source_url: https://www.impactguru.com/bug-bounty
-    notes: "Listed under 'Targets in scope' together with a login instruction for a shared test account. The credential is intentionally not recorded; a human must confirm the portal and instructions are current."
-  - asset: "ImpactGuru Mobile app (Android | IOS)"
-    mode: blackbox
-    quote: "ImpactGuru Mobile app (Android | IOS)"
-    source_url: https://www.impactguru.com/bug-bounty
-    notes: "No store identifiers or package ids appear in the scope list."
+# Not recorded as structured entries: the schema requires a testing `mode` (whitebox | blackbox)
+# and the policy states none, so recording one would be an inference. The scope lists are kept
+# verbatim in verification.notes. [] does NOT mean "no assets".
+permitted_assets: []
 
 prohibited_activities:
   - activity: automated-scanning
-    quote: "Do not use scanners or automated tools to find vulnerabilities since they're noisy."
+    quote: "Do not use scanners or automated tools to find vulnerabilities since they're noisy. Doing so will invalidate your submission and you will be completely banned from the Program."
     source_url: https://www.impactguru.com/bug-bounty
   - activity: testing-accounts-not-owned
     quote: "Always use accounts, email addresses, phone numbers that you own for testing our products and only interact with accounts you own."
@@ -82,6 +85,9 @@ prohibited_activities:
     source_url: https://www.impactguru.com/bug-bounty
   - activity: public-disclosure-before-fix
     quote: "Do not reveal the problem to others until it has been resolved and the confirmation of the same has been given by the security team."
+    source_url: https://www.impactguru.com/bug-bounty
+  - activity: public-disclosure-without-approval
+    quote: "You will not publicly or otherwise disclose any information regarding a bug or security incident without ImpactGuru’s prior approval."
     source_url: https://www.impactguru.com/bug-bounty
   - activity: breach-of-confidentiality
     quote: "You are bound by utmost confidentiality with ImpactGuru."
@@ -121,18 +127,31 @@ verification:
   prepared_with_ai: true
   notes: |
     DRAFT. Not verified. Does not authorise any testing. Quotes were read by an AI assistant and
-    must each be re-checked by a human against the live page.
-    The original prose draft quoted the Hall of Fame sentence as "...a certificate and also a
-    honourable mention..."; the AI read of the page shows "...a certificate and an honourable
-    mention...". Re-check the exact wording.
-    Not read: the separate Hall of Fame page (https://www.impactguru.com/hall-of-fame), which
-    is where actual acknowledgements would be found. Legal terms and Terms of Service linked from
-    the page were not read.
-    Observed but not representable in the schema: eligibility (first reporter only; individuals,
-    not organisations; must verify the fix and supply extra information if asked); proof-of-concept
-    files must be attached to the reply email, not uploaded to third-party sites; the programme may
-    be terminated at ImpactGuru's discretion; a long list of out-of-scope vulnerability types.
-    The AI read found no safe-harbour wording and no policy date.
+    must each be re-checked by a human against the live page. Apostrophes in quotes may have been
+    normalised by the reading tool (the "ImpactGuru’s" quote is given with the curly form reported).
+    Reconciliation pass (2026-12-18): quotes matched the page except the Hall of Fame wording. The
+    original prose draft blended two different sentences; the page has (Bounty section) "...will also
+    be given a certificate and an honourable mention in our Hall of Fame" and (Targets introduction)
+    "...will be given a certificate and also a honourable mention in our Hall of Fame". The
+    Bounty-section wording is recorded as the quote.
+    Scope lists, verbatim, under "Targets in scope": "whitehat.impactguru.com" (the same bullet
+    carries a login instruction for a shared test account; the credential is NOT recorded) and
+    "ImpactGuru Mobile app (Android | IOS)" (no store identifiers). The page describes testing
+    only through the restrictions recorded under prohibited_activities and states no testing mode.
+    Triage wording continues: "...and priority of remediation will be assessed by the severity,
+    scenario and exploit complexity."
+    Warning wording on the page (not recorded as an activity): bounty submissions that break the
+    social-engineering rule "will not be considered as valid ones" and "might result in suspension of
+    your account and appropriate legal action as well." No safe harbour was found. Legal Terms cover
+    compliance with law, taxes and the right to terminate the programme at ImpactGuru's discretion.
+    Hall of Fame page (https://www.impactguru.com/hall-of-fame): 64 name entries (names not
+    recorded) grouped by year and quarter-range, no per-entry dates; the newest period shown is
+    July 2026 - September 2026. The page was fetched once and may be script-rendered; completeness
+    is unconfirmed.
+    Observed but not representable in the schema: eligibility (first reporter only; individuals, not
+    organisations; must verify the fix and supply extra information if asked); proof-of-concept
+    files must be attached to the reply email, not uploaded to third-party sites; a long list of
+    out-of-scope vulnerability types.
     Fields set to unknown or [] were "not found" or not assessed, not "absent".
     Homepage derived from the cited URL; legal name "Impact Guru Technology Ventures Pvt Ltd"
     appears only in the original draft and is not confirmed.

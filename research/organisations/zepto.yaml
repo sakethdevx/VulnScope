@@ -1,7 +1,8 @@
 # DRAFT research record - NOT verified, NOT an authorisation. See verification.notes.
-# The official policy page could NOT be read on 2026-12-18 (empty HTTP 202 response), so no
-# claim in this record is supported by a page read. Everything below is unknown / not assessed
-# until a human reads the page in a browser.
+# The official policy page could NOT be read on 2026-12-18: two separate reads (the second during
+# the evidence-reconciliation pass) each returned an empty HTTP 202 response. So no claim in this
+# record is supported by a page read. Everything below is unknown / not assessed until the policy
+# text is available (a human reading it in a browser, or the text itself being supplied).
 # The original prose draft is research/organisations/zepto.md (unchanged); its claims are NOT carried.
 
 identity:
@@ -66,8 +67,14 @@ verification:
   prepared_with_ai: true
   notes: |
     DRAFT. Not verified. Does not authorise any testing.
-    The cited policy page returned an empty HTTP 202 response to an AI-assisted read on
-    2026-12-18, so nothing here was checked against it. The original prose draft (zepto.md)
+    The cited policy page returned an empty HTTP 202 response to two AI-assisted reads on
+    2026-12-18 (zero characters each), so nothing here was checked against it.
+    The researcher's instruction for the reconciliation pass described the policy as having
+    discretionary recognition and no cash reward. No policy text was available to this record, so
+    that description is NOT recorded as a commitment: a quote is required for `discretionary` and
+    none exists. The original prose draft's wording ("Recognition for such reports are entirely at
+    Zepto's discretion") is likewise a claim without a verified source. To complete this record,
+    supply the policy text or read the page in a browser, then add the verbatim quotes. The original prose draft (zepto.md)
     contains an asset list, a contact address, exclusions and a recognition description that this
     record deliberately does not carry because they have no verified basis. A human must read the
     page in a browser, then fill: policy_sources, recognition_mechanisms (with verbatim quotes),
