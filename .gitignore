@@ -1,0 +1,114 @@
+# ---------------------------------------------------------------
+# VulnScope .gitignore  (Python backend + future Node/Next.js frontend)
+# ---------------------------------------------------------------
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+develop-eggs/
+eggs/
+.eggs/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+pip-wheel-metadata/
+pip-log.txt
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Test / coverage / tooling caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.pytype/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# --- Node / frontend (future) ---
+node_modules/
+.next/
+out/
+.turbo/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# --- Secrets & local configuration (NEVER commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+*.secret.*
+
+# --- VulnScope runtime data ---
+# Cloned third-party repositories, downloaded advisories, scan output, DB dumps.
+# These may contain third-party code, unpublished findings, or sensitive evidence.
+/data/
+/workspace/
+/repos/
+/evidence/
+/reports/output/
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+
+# Per-target authorisation manifests contain real engagement details.
+# Commit only the example.
+/scopes/*
+!/scopes/example.scope.yaml
+
+# Scanner output
+*.sarif
+semgrep-results*.json
+gitleaks-report*.json
+trivy-report*.json
+zap-reports/
+
+# --- Editors / OS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+*~
+
+# --- Claude Code local settings ---
+.claude/settings.local.json
+
+# --- Docker ---
+docker-compose.override.yml

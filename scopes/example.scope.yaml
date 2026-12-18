@@ -1,0 +1,37 @@
+# Example authorisation manifest (SCHEMA PREVIEW - not yet enforced; see PROJECT_PLAN.md Phase 1).
+#
+# Every target VulnScope analyses must be described by a manifest like this.
+# No manifest, an expired manifest, or an out-of-scope request => the operation is refused.
+# Real manifests live next to this file and are git-ignored; only this example is committed.
+
+target:
+  id: example-open-source-lib
+  mode: whitebox                 # whitebox | blackbox
+  description: Example public open-source library (placeholder)
+
+authorisation:
+  basis: public-open-source      # public-open-source | bug-bounty-program | written-permission
+  evidence_url: https://example.org/SECURITY.md   # policy / programme page / permission record
+  granted_by: "Example maintainers (via published security policy)"
+  recorded_on: 2026-01-01
+  expires_on: 2026-12-31         # manifests always expire
+
+scope:
+  repositories:                  # whitebox: what may be cloned and analysed
+    - https://github.com/example/example-lib
+  hosts: []                      # blackbox: explicit host allowlist (empty for whitebox)
+  paths_allowed: []
+  paths_denied: []
+  forbidden_actions:             # always denied unless the policy explicitly allows
+    - denial-of-service
+    - social-engineering
+    - data-exfiltration
+    - testing-against-production-data
+
+limits:
+  max_requests_per_second: 0     # 0 = no network probing permitted at all
+  active_testing_allowed: false  # whitebox default: read and analyse only
+
+reporting:
+  contact: security@example.org
+  disclosure_policy_url: https://example.org/SECURITY.md

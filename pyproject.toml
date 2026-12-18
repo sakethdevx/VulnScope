@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vulnscope"
+version = "0.0.1"
+description = "AI-powered Vulnerability Intelligence & Discovery Platform for authorised security research."
+readme = "README.md"
+requires-python = ">=3.11"
+# Runtime dependencies are added phase by phase, only when first needed.
+# See PROJECT_PLAN.md for which phase introduces which dependency.
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "ruff>=0.6",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vulnscope"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "integration: needs external services (PostgreSQL, scanners). Never touches third-party targets.",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "S"]  # S = flake8-bandit (security lint)
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]  # asserts are fine in tests
