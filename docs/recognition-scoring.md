@@ -1,12 +1,13 @@
-# Recognition scoring (rubric v0.1, draft)
+# Recognition scoring (rubric v0.1.1, draft)
 
 Status: **Phase 0 design.** Implemented as pure, tested functions in Phase 1b. The rubric is versioned
-(`rubric_version`, currently `0.1`) and every result records which version produced it.
+(`rubric_version`, currently `0.1.1`) and every result records which version produced it.
 
 | Rubric version | Change |
 |---|---|
 | 0.0 | Initial draft. |
 | 0.1 | Added explicit bounty criterion (A6) and rebalanced A3; defined normalisation (raw points, assessed maximum, coverage); clarified C4; shortlist uses raw points and a coverage requirement. Dimension maxima remain 100. |
+| 0.1.1 | **Documentation clarifications only** (see "Clarifications in 0.1.1"): effective commitments, period-dated acknowledgements, `unspecified` assets. **No criterion's points, no dimension maximum and no shortlist threshold changed.** |
 
 ## Purpose and non-goals
 
@@ -137,6 +138,24 @@ no assets we can lawfully test; record unverified or stale; policy contradicts i
 4. Output is a ranked list **with explanations** ("A1 +40: 'Reporters are credited...' [url]") and each dimension's coverage.
 5. A human then reviews the policy and scope for any organisation they want to pursue and records that review.
    Only then may they write a scope manifest. The tool never advances an organisation automatically.
+
+## Clarifications in 0.1.1 (documentation only)
+
+These say how existing criteria apply to fields introduced in organisation schema v0.2 (see
+[the schema](schemas/organisation.md)). They add no points, move no threshold and raise no ceiling.
+
+1. **Effective commitments.** A1, A2, A3 and A6 are decided on the **effective** commitment of the mechanism
+   (the weakest stated commitment among the mechanism, what it depends on and what conflicts with it; see "Effective commitment" in the schema),
+   not the stated one. Effective `explicit` earns full points; effective `discretionary` earns half (the existing rule); effective `unknown` leaves
+   the criterion `unknown`; effective `absent` is *not earned*. Explanations show the stated and the effective value side by side, so a
+   promise "along with a reward" cannot score above the reward it depends on.
+2. **Period-dated acknowledgements.** B1 and B3 use `published_on`. An acknowledgement that has only a `published_period` counts toward a
+   window only if the **whole period** lies inside it, after clipping a period that ends in the future to the evaluation date. Otherwise it does
+   not count for that window and the explanation says the period straddles it. Saturation at 10 is unchanged.
+3. **`unspecified` assets.** An asset listed with `mode: unspecified` can support C1 (an explicit in-scope listing). It never earns C2, which needs source-code analysis
+   explicitly permitted, and never earns C5. C2 and C5 stay `unknown` unless a human read of the policy text establishes an outcome. C4 is unaffected.
+
+Response statements (`reporting.response_statements`) are informational and are **not** scored; D2 continues to use the plain-day response targets only.
 
 ## Validation of the rubric itself
 

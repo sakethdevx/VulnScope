@@ -1,14 +1,17 @@
 # PLACEHOLDER EXAMPLE - fictional organisation (example.org is a reserved domain), NOT real data.
-# Schema v0.1 preview. Do not copy values from here into a real record.
+# Schema v0.2 preview. Do not copy values from here into a real record.
 #
 # Conventions (see docs/schemas/organisation.md, "Value conventions"):
 #   tri-state fields: true | false | unknown   (never yes/no/on/off; never null)
-#   closed enums are lowercase; `absent` means "policy read in full, not there"; `unknown` means "not assessed"
-#   dates are ISO YYYY-MM-DD; null only where the schema says "nullable"
+#   closed enums are lowercase; `absent` means "policy read in full by a human, not there"; `unknown` means "not assessed"
+#   dates are ISO YYYY-MM-DD; null only where the schema says "nullable"; lists are [] when empty
 #
 # Real researched records live in research/organisations/<id>.yaml and start as status: draft.
 # `blockers` is intentionally empty here; its item fields are documented in the schema.
 # `score_snapshot` is derived by the scoring engine and never appears in hand-written records.
+# `human_read_on` and the verification fields are set by a human only, never by an assistant.
+
+schema_version: "0.2"
 
 identity:
   id: example-org
@@ -21,48 +24,106 @@ identity:
 policy_sources:
   - kind: security_policy
     url: https://example.org/SECURITY.md
+    retrieval_status: read_complete
+    attempted_on: 2026-12-18
     retrieved_on: 2026-12-18
+    retrieval_note: null
     content_sha256: null
+    human_read_on: null            # set by a human after reading the page; never by an assistant
+  - kind: terms_document
+    url: https://example.org/terms.pdf
+    retrieval_status: not_attempted   # read_complete | read_partial | unreadable | not_attempted
+    attempted_on: null
+    retrieved_on: null
+    retrieval_note: "Linked from the policy; known to matter, not opened."
+    content_sha256: null
+    human_read_on: null
 
 disclosure_policy:
   policy_url: https://example.org/SECURITY.md
   coordinated_disclosure: true
   disclosure_window_days: 90
-  public_disclosure_permitted: conditional
+  public_disclosure_permitted: conditional   # permitted | conditional | restricted | forbidden | unknown
   safe_harbour: explicit
   safe_harbour_quote: "We will not pursue legal action against good-faith research."
   requires_nda: false
   requires_account_or_platform: false
 
 recognition_mechanisms:
-  - type: advisory_credit
+  - id: advisory-credit
+    type: advisory_credit
     commitment: explicit
     conditions: "valid, previously unreported issues"
+    depends_on: []
+    conflicts_with: []
+    tiers: []
     opt_out_of_credit: true
     source_url: https://example.org/SECURITY.md
     quote: "Reporters are credited in the published advisory unless they ask not to be."
     retrieved_on: 2026-12-18
-  - type: bounty
+  - id: bounty
+    type: bounty
     commitment: absent
     conditions: null
+    depends_on: []
+    conflicts_with: []
+    tiers: []
     opt_out_of_credit: unknown
     source_url: https://example.org/SECURITY.md
     quote: null
+    retrieved_on: 2026-12-18
+  - id: hall-of-fame
+    type: hall_of_fame
+    commitment: explicit            # what the quote says; the effective commitment is computed, never stored
+    conditions: "Given along with a reward, and the reward is at the project's discretion."
+    depends_on:
+      - bounty                      # effective commitment is the weakest of this and the bounty's
+    conflicts_with: []
+    tiers:
+      - Contributor
+      - Maintainer-recognised
+    opt_out_of_credit: unknown
+    source_url: https://example.org/SECURITY.md
+    quote: "Reporters who are rewarded will also be named in our Hall of Fame."
     retrieved_on: 2026-12-18
 
 prior_acknowledgements:
   - kind: advisory_credit
     url: https://example.org/advisories/EX-2025-001
     published_on: 2025-06-10
+    published_period: null
     credited_as: "example-handle"
     subject: EX-2025-001
     independent: true
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://example.org/hall-of-fame
+    published_on: null
+    published_period:
+      as_printed: "2026"
+      starts_on: 2026-01-01
+      ends_on: 2026-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
     observed_on: 2026-12-18
 
 permitted_assets:
   - asset: https://github.com/example/example-lib
     mode: whitebox
     quote: "Source code analysis of this repository is welcome."
+    source_url: https://example.org/SECURITY.md
+    notes: null
+  - asset: https://portal.example.org
+    mode: unspecified               # listed as in scope; no testing method stated; grants no permission
+    quote: "Our customer portal is in scope."
+    source_url: https://example.org/SECURITY.md
+    notes: null
+
+exclusions:
+  - kind: environment
+    item: staging
+    quote: "Staging environments are out of scope."
     source_url: https://example.org/SECURITY.md
     notes: null
 
@@ -74,12 +135,20 @@ prohibited_activities:
     quote: "Do not access or modify production data."
     source_url: https://example.org/SECURITY.md
 
+eligibility_conditions:
+  - kind: age
+    quote: "Reporters must be at least 18 years old."
+    source_url: https://example.org/SECURITY.md
+    notes: null
+
 reporting:
+  channels_status: listed           # listed | none_published | unassessed
   channels:
     - kind: github-advisory
       address_or_url: https://github.com/example/example-lib/security/advisories/new
       encrypted: true
   pgp_fingerprint: null
+  pgp_key_url: null
   expected_content:
     - affected version
     - reproduction steps
@@ -88,6 +157,13 @@ reporting:
     ack_days: 5
     triage_days: 14
     fix_days: unknown
+  response_statements:
+    - stage: first_response
+      days: 3
+      day_type: working
+      strength: best_effort
+      quote: "We will try to respond within 3 working days."
+      source_url: https://example.org/SECURITY.md
 
 responsiveness_evidence:
   - url: https://example.org/advisories/EX-2025-001
@@ -96,6 +172,17 @@ responsiveness_evidence:
     observed_on: 2026-12-18
 
 blockers: []
+
+correction_log:
+  - logged_on: 2026-12-18
+    found_on: null
+    kind: reader_error               # reader_error | policy_change | undetermined
+    field: recognition_mechanisms.hall-of-fame.quote
+    was: "Quote was a fragment that stopped mid-sentence."
+    now: "Quote is the complete sentence."
+    found_by: ai_assisted_reconciliation
+    source_url: https://example.org/SECURITY.md
+    evidence: "The page text, read again, shows the sentence continues."
 
 verification:
   status: draft                # a human sets "verified" after reading the policy end to end
