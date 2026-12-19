@@ -3,7 +3,10 @@
 # the evidence-reconciliation pass) each returned an empty HTTP 202 response. So no claim in this
 # record is supported by a page read. Everything below is unknown / not assessed until the policy
 # text is available (a human reading it in a browser, or the text itself being supplied).
+# Migrated from schema v0.1 to v0.2 on 2026-12-19 (AI-assisted, no new page reads).
 # The original prose draft is research/organisations/zepto.md (unchanged); its claims are NOT carried.
+
+schema_version: "0.2"
 
 identity:
   id: zepto
@@ -12,9 +15,16 @@ identity:
   homepage: https://www.zepto.com
   ecosystems: []
 
-# Empty on purpose: no page was successfully read. The policy URL is held in
-# disclosure_policy.policy_url. [] here does NOT mean "no policy exists".
-policy_sources: []
+# The policy page was attempted and returned no usable text: `unreadable`, never `read_*`.
+policy_sources:
+  - kind: security_policy          # classified from the URL ("responsible-disclosure-policy"); the page text was never seen
+    url: https://www.zepto.com/s/responsible-disclosure-policy
+    retrieval_status: unreadable
+    attempted_on: 2026-12-18
+    retrieved_on: null
+    retrieval_note: "Two reads on 2026-12-18 each returned an empty HTTP 202 response (0 characters)."
+    content_sha256: null
+    human_read_on: null
 
 disclosure_policy:
   policy_url: https://www.zepto.com/s/responsible-disclosure-policy
@@ -27,36 +37,46 @@ disclosure_policy:
   requires_account_or_platform: unknown
 
 recognition_mechanisms:
-  - type: hall_of_fame
+  - id: hall-of-fame
+    type: hall_of_fame
     commitment: unknown
     conditions: "Original draft claims a discretionary Hall of Fame; unsupported until the page is read."
+    depends_on: []
+    conflicts_with: []
+    tiers: []
     opt_out_of_credit: unknown
     source_url: https://www.zepto.com/s/responsible-disclosure-policy
     quote: null
-    retrieved_on: null             # DEVIATION: schema requires a date. The page was not retrieved, so none is given.
+    retrieved_on: null             # allowed because commitment is unknown: the source was unreadable, so no retrieval date exists
 
 prior_acknowledgements: []         # NOT assessed; [] does not mean "none"
 
 permitted_assets: []               # NOT assessed. The original draft's asset list is unsupported and not carried.
 
+exclusions: []                     # NOT assessed
+
 prohibited_activities: []          # NOT assessed. The original draft's list is unsupported and not carried.
 
+eligibility_conditions: []         # NOT assessed
+
 reporting:
-  channels:
-    - kind: other
-      address_or_url: unknown
-      encrypted: unknown
+  channels_status: unassessed      # says nothing about whether a channel exists
+  channels: []
   pgp_fingerprint: null
+  pgp_key_url: null
   expected_content: []
   language: en
   response_targets:
     ack_days: unknown
     triage_days: unknown
     fix_days: unknown
+  response_statements: []
 
 responsiveness_evidence: []
 
 blockers: []                       # none assessed by a human
+
+correction_log: []                 # nothing documented to log; the v0.1 record had no page-derived claim
 
 verification:
   status: draft
@@ -80,5 +100,9 @@ verification:
     page in a browser, then fill: policy_sources, recognition_mechanisms (with verbatim quotes),
     permitted_assets, prohibited_activities, reporting and the disclosure_policy fields.
     Unknown whether a separate Hall of Fame page exists.
-    retrieved_on in the recognition entry is null on purpose (see the comment there).
     Homepage derived from the cited URL, not independently checked.
+    Schema v0.2 migration (2026-12-19, AI-assisted, no new page reads): the policy page is now
+    listed in policy_sources as unreadable (attempted 2026-12-18, nothing retrieved); the
+    placeholder reporting channel was removed and channels_status is unassessed; the recognition
+    entry's null retrieved_on is now permitted by the schema (commitment is unknown), so it is no
+    longer a deviation. Nothing else changed. human_read_on is null; no human has read any source.

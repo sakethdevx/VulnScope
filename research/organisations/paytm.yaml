@@ -1,7 +1,10 @@
 # DRAFT research record - NOT verified, NOT an authorisation. See verification.notes.
 # Prepared with AI assistance; pages read 2026-12-18 (first pass and a reconciliation pass).
 # Every quote below was read by an AI assistant and has NOT been re-checked by a human.
+# Migrated from schema v0.1 to v0.2 on 2026-12-19 (AI-assisted, no new page reads).
 # The original prose draft is research/organisations/paytm.md (unchanged).
+
+schema_version: "0.2"
 
 identity:
   id: paytm
@@ -13,20 +16,36 @@ identity:
 policy_sources:
   - kind: bounty_program
     url: https://bugbounty.paytm.com/
+    retrieval_status: read_complete
+    attempted_on: 2026-12-18
     retrieved_on: 2026-12-18
+    retrieval_note: "Read as converted markup; script-rendered content may be missing."
     content_sha256: null
+    human_read_on: null
   - kind: bounty_program           # scope page
     url: https://bugbounty.paytm.com/scope/
+    retrieval_status: read_complete
+    attempted_on: 2026-12-18
     retrieved_on: 2026-12-18
+    retrieval_note: "Read as converted markup; script-rendered content may be missing."
     content_sha256: null
+    human_read_on: null
   - kind: bounty_program           # report form page (read as text only; nothing submitted)
     url: https://bugbounty.paytm.com/report/
+    retrieval_status: read_complete
+    attempted_on: 2026-12-18
     retrieved_on: 2026-12-18
+    retrieval_note: "Read as text only; nothing was submitted. Script-rendered content may be missing."
     content_sha256: null
+    human_read_on: null
   - kind: hall_of_fame
     url: https://bugbounty.paytm.com/hof/
+    retrieval_status: read_complete
+    attempted_on: 2026-12-18
     retrieved_on: 2026-12-18
+    retrieval_note: "Read as converted markup; script-rendered content may be missing."
     content_sha256: null
+    human_read_on: null
 
 disclosure_policy:
   policy_url: https://bugbounty.paytm.com/
@@ -39,39 +58,498 @@ disclosure_policy:
   requires_account_or_platform: unknown      # no account or login wording seen on the report page; "not seen" is not "false"
 
 recognition_mechanisms:
-  - type: bounty
+  - id: bounty
+    type: bounty
     commitment: explicit
     conditions: "Eligible bugs only (listed vulnerability categories, first reporter, meaningful security impact). Rewards can only be credited to a UPI Id. One valid bug equals one reward."
+    depends_on: []
+    conflicts_with: []
+    tiers: []
     opt_out_of_credit: unknown
     source_url: https://bugbounty.paytm.com/
     quote: "The minimum reward for eligible bugs is 1000 INR, Bounty amounts are not negotiable."
     retrieved_on: 2026-12-18
-  - type: other                    # digital certificate
+  - id: certificate
+    type: other                    # digital certificate
     commitment: discretionary
-    conditions: "Issued when a bug does not warrant a bounty. The page then says 'Our certification process is multi-leveled:' and lists Standard, Bronze, Silver, Gold, Platinum."
+    conditions: "Issued when a bug does not warrant a bounty (so it is deliberately NOT recorded as depending on the bounty). The page then says 'Our certification process is multi-leveled:' and lists the tiers."
+    depends_on: []
+    conflicts_with: []
+    tiers:
+      - Standard
+      - Bronze
+      - Silver
+      - Gold
+      - Platinum
     opt_out_of_credit: unknown
     source_url: https://bugbounty.paytm.com/
     quote: "In situations where a bug does not warrant a bounty, we may issue a digital certificate."
     retrieved_on: 2026-12-18
-  - type: hall_of_fame
+  - id: hall-of-fame
+    type: hall_of_fame
     commitment: discretionary
     conditions: "Requires multiple valid reports."
+    depends_on: []
+    conflicts_with: []
+    tiers: []
     opt_out_of_credit: unknown
     source_url: https://bugbounty.paytm.com/
     quote: "Our Hall of Fame page recognizes the contributions of reporters who have demonstrated a high level of dedication to our program. Acceptance requires multiple valid reports and remains at the discretion of our team."
     retrieved_on: 2026-12-18
 
-# Evidence exists but cannot be expressed: https://bugbounty.paytm.com/hof/ groups named entries
-# under year headings only (2026: 2, 2025: 1, 2024: 1, 2021: 3, 2020: 3, 2019: 3, 2018: 6, 2017: 15;
-# 34 in total; none for 2022 or 2023), with no date more specific than the year and no subject,
-# and the schema requires both. See verification.notes and docs/phase0-pilot-findings.md.
-# [] here does not mean "none".
-prior_acknowledgements: []
+# https://bugbounty.paytm.com/hof/ groups named entries under year headings only (2026: 2, 2025: 1,
+# 2024: 1, 2021: 3, 2020: 3, 2019: 3, 2018: 6, 2017: 15; 34 in total; none for 2022 or 2023), with
+# no date more specific than the year and no subject. Each entry is recorded as a period covering
+# the printed year; names are not captured. The 2026 period ends after today (a heading still
+# running). Rubric 0.1.1 counts a period only if it lies inside the window, clipped to the
+# evaluation date. See verification.notes.
+prior_acknowledgements:
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2026"
+      starts_on: 2026-01-01
+      ends_on: 2026-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2026"
+      starts_on: 2026-01-01
+      ends_on: 2026-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2025"
+      starts_on: 2025-01-01
+      ends_on: 2025-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2024"
+      starts_on: 2024-01-01
+      ends_on: 2024-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2021"
+      starts_on: 2021-01-01
+      ends_on: 2021-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2021"
+      starts_on: 2021-01-01
+      ends_on: 2021-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2021"
+      starts_on: 2021-01-01
+      ends_on: 2021-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2020"
+      starts_on: 2020-01-01
+      ends_on: 2020-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2020"
+      starts_on: 2020-01-01
+      ends_on: 2020-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2020"
+      starts_on: 2020-01-01
+      ends_on: 2020-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2019"
+      starts_on: 2019-01-01
+      ends_on: 2019-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2019"
+      starts_on: 2019-01-01
+      ends_on: 2019-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2019"
+      starts_on: 2019-01-01
+      ends_on: 2019-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2018"
+      starts_on: 2018-01-01
+      ends_on: 2018-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2018"
+      starts_on: 2018-01-01
+      ends_on: 2018-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2018"
+      starts_on: 2018-01-01
+      ends_on: 2018-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2018"
+      starts_on: 2018-01-01
+      ends_on: 2018-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2018"
+      starts_on: 2018-01-01
+      ends_on: 2018-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2018"
+      starts_on: 2018-01-01
+      ends_on: 2018-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2017"
+      starts_on: 2017-01-01
+      ends_on: 2017-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2017"
+      starts_on: 2017-01-01
+      ends_on: 2017-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2017"
+      starts_on: 2017-01-01
+      ends_on: 2017-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2017"
+      starts_on: 2017-01-01
+      ends_on: 2017-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2017"
+      starts_on: 2017-01-01
+      ends_on: 2017-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2017"
+      starts_on: 2017-01-01
+      ends_on: 2017-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2017"
+      starts_on: 2017-01-01
+      ends_on: 2017-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2017"
+      starts_on: 2017-01-01
+      ends_on: 2017-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2017"
+      starts_on: 2017-01-01
+      ends_on: 2017-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2017"
+      starts_on: 2017-01-01
+      ends_on: 2017-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2017"
+      starts_on: 2017-01-01
+      ends_on: 2017-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2017"
+      starts_on: 2017-01-01
+      ends_on: 2017-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2017"
+      starts_on: 2017-01-01
+      ends_on: 2017-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2017"
+      starts_on: 2017-01-01
+      ends_on: 2017-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://bugbounty.paytm.com/hof/
+    published_on: null
+    published_period:
+      as_printed: "2017"
+      starts_on: 2017-01-01
+      ends_on: 2017-12-31
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
 
-# Not recorded as structured entries: the schema requires a testing `mode` (whitebox | blackbox)
-# and the policy states none, so recording one would be an inference. The domain list from the
-# scope page is kept verbatim in verification.notes. [] does NOT mean "no assets".
-permitted_assets: []
+# Scope information only. `unspecified` means the policy lists the asset as in scope and states no
+# testing method; it grants NO permission and never becomes a manifest mode. Each host pattern is
+# quoted as printed on the scope page ("Domains in Scope"); the group heading is in notes.
+permitted_assets:
+  - asset: "*.paytm.com"
+    mode: unspecified
+    quote: "*.paytm.com"
+    source_url: https://bugbounty.paytm.com/scope/
+    notes: "Group: Paytm. No application identifiers and no testing method are stated. Grants no permission."
+  - asset: "*.paytm.in"
+    mode: unspecified
+    quote: "*.paytm.in"
+    source_url: https://bugbounty.paytm.com/scope/
+    notes: "Group: Paytm. No testing method stated. Grants no permission."
+  - asset: "*.mypaytm.com"
+    mode: unspecified
+    quote: "*.mypaytm.com"
+    source_url: https://bugbounty.paytm.com/scope/
+    notes: "Group: Paytm. No testing method stated. Grants no permission."
+  - asset: paytmfoundation.org
+    mode: unspecified
+    quote: "paytmfoundation.org"
+    source_url: https://bugbounty.paytm.com/scope/
+    notes: "Group: Paytm. No testing method stated. Grants no permission."
+  - asset: "*.paytmmall.com"
+    mode: unspecified
+    quote: "*.paytmmall.com"
+    source_url: https://bugbounty.paytm.com/scope/
+    notes: "Group: Paytm Mall. No testing method stated. Grants no permission."
+  - asset: "*.paytmmoney.com"
+    mode: unspecified
+    quote: "*.paytmmoney.com"
+    source_url: https://bugbounty.paytm.com/scope/
+    notes: "Group: Paytm Money. No testing method stated. Grants no permission."
+  - asset: "*.paytminsurance.co.in"
+    mode: unspecified
+    quote: "*.paytminsurance.co.in"
+    source_url: https://bugbounty.paytm.com/scope/
+    notes: "Group: Paytm Insurance. No testing method stated. Grants no permission."
+  - asset: "*.paytmpayments.com"
+    mode: unspecified
+    quote: "*.paytmpayments.com"
+    source_url: https://bugbounty.paytm.com/scope/
+    notes: "Group: Paytm Payments. No testing method stated. Grants no permission."
+  - asset: "*.creditmate.in"
+    mode: unspecified
+    quote: "*.creditmate.in"
+    source_url: https://bugbounty.paytm.com/scope/
+    notes: "Group: Creditmate. No testing method stated. Grants no permission."
+  - asset: paytmcheckin.com
+    mode: unspecified
+    quote: "paytmcheckin.com"
+    source_url: https://bugbounty.paytm.com/scope/
+    notes: "Group: Paytm Checkin. No testing method stated. Grants no permission."
+
+exclusions:
+  - kind: report_type
+    item: automated-scanner-reports
+    quote: "Automated scanner-generated reports."
+    source_url: https://bugbounty.paytm.com/
+    notes: "Recorded in v0.1 as prohibited_activities.automated-scanner-reports-excluded; moved here. Listed under Exclusions on the page."
+  - kind: environment
+    item: staging-dev-and-qa-environments
+    quote: "Staging, dev and QA environments are not eligible for bug bounty unless there is a some server level issues like RCE, SQL Injection etc."
+    source_url: https://bugbounty.paytm.com/
+    notes: "Recorded in v0.1 as prohibited_activities.testing-staging-dev-qa; moved here. The sentence carries its own exception for server-level issues; no permission to test these environments is inferred from it."
+  - kind: report_type
+    item: zero-day-and-recent-cve-reports
+    quote: "Zero-day vulnerabilities or recently disclosed CVE will not be considered eligible until more than 90 days have passed since patch availability."
+    source_url: https://bugbounty.paytm.com/
+    notes: "Recorded in v0.1 as prohibited_activities.reporting-recent-cves-or-zero-days; moved here."
 
 prohibited_activities:
   - activity: testing-accounts-not-owned
@@ -101,22 +579,25 @@ prohibited_activities:
   - activity: exploiting-or-misusing-vulnerability
     quote: "Exploiting or misusing the vulnerability for your own or others' benefit will automatically disqualify the report."
     source_url: https://bugbounty.paytm.com/
-  - activity: automated-scanner-reports-excluded
-    quote: "Automated scanner-generated reports."
+
+# [] would mean "none recorded". Only the Hall of Fame listing condition has a verbatim quote on
+# file. The conditions the AI reads saw (UPI-only payment, first reporter only, agreement to test
+# countermeasures, keeping communications private) exist only as paraphrase in verification.notes
+# or conditions; no verbatim quote is on file, so none is recorded here.
+eligibility_conditions:
+  - kind: other
+    quote: "Acceptance requires multiple valid reports and remains at the discretion of our team."
     source_url: https://bugbounty.paytm.com/
-  - activity: testing-staging-dev-qa
-    quote: "Staging, dev and QA environments are not eligible for bug bounty unless there is a some server level issues like RCE, SQL Injection etc."
-    source_url: https://bugbounty.paytm.com/
-  - activity: reporting-recent-cves-or-zero-days
-    quote: "Zero-day vulnerabilities or recently disclosed CVE will not be considered eligible until more than 90 days have passed since patch availability."
-    source_url: https://bugbounty.paytm.com/
+    notes: "A condition on Hall of Fame listing; the same sentence is the Hall of Fame mechanism's quote."
 
 reporting:
+  channels_status: listed
   channels:
     - kind: form
       address_or_url: https://bugbounty.paytm.com/report/
       encrypted: unknown           # a PGP public key is offered (see notes) but the page does not say where to send PGP-encrypted material
   pgp_fingerprint: null            # no fingerprint is printed on the report page; the key file it links to was not read
+  pgp_key_url: null                # the page links a key file, but its URL is not on file and it was not read
   expected_content:                # form labels as printed; required status is from asterisks in the converted page
     - "Reporter Name (required)"
     - "Reporter Email (required)"
@@ -127,14 +608,41 @@ reporting:
     - "Domain / Subdomain (required)"
     - "sufficient information including a proof of concept screenshot, video, or code snippet where needed"
   language: en
-  response_targets:                # guidance exists but names no stage: see notes
+  response_targets:                # guidance exists but names no stage: see response_statements
     ack_days: unknown
     triage_days: unknown
     fix_days: unknown
+  response_statements:
+    - stage: unspecified
+      days: 7
+      day_type: unspecified
+      strength: advice
+      quote: "Please allow us up to 7 days to respond before sending another email on the matter."
+      source_url: https://bugbounty.paytm.com/report/
 
 responsiveness_evidence: []
 
 blockers: []                       # none assessed by a human
+
+correction_log:
+  - logged_on: 2026-12-19
+    found_on: 2026-12-18
+    kind: reader_error
+    field: prohibited_activities.third-party-disclosure.quote
+    was: "Disclosing bugs to a party other than Paytm is forbidden [...]"
+    now: "Disclosing bugs to a party other than Paytm is forbidden, all bug reports are to remain at the reporter and Paytm's discretion."
+    found_by: ai_assisted_reconciliation
+    source_url: https://bugbounty.paytm.com/
+    evidence: "The reconciliation read of the same page returned the complete sentence; the earlier text is contained in the new quote verbatim and the omitted part states the reporter-and-Paytm discretion wording (findings R7)."
+  - logged_on: 2026-12-19
+    found_on: 2026-12-18
+    kind: reader_error
+    field: exclusions.automated-scanner-reports.quote
+    was: "Automated scanner-generated reports"
+    now: "Automated scanner-generated reports."
+    found_by: ai_assisted_reconciliation
+    source_url: https://bugbounty.paytm.com/
+    evidence: "The reconciliation read showed the exclusion ends with a full stop (verification.notes, reconciliation pass). The quote was recorded under prohibited_activities in v0.1 and now sits under exclusions."
 
 verification:
   status: draft
@@ -168,7 +676,8 @@ verification:
     asks for links to non-public files on the reporter's own storage rather than uploads. Response
     guidance: "Please allow us up to 7 days to respond before sending another email on the matter."
     This is advice about when to follow up, names no stage (acknowledgement, triage or fix), and
-    refers to email although the page offers a form, so it is not mapped to a response target.
+    refers to email although the page offers a form, so it is recorded only as an informational
+    advice statement, not as a response target.
     Consent line on the form: "By submitting this form, you confirm that you have read and agree to
     the official rules and terms of the Program."
     Hall of Fame page intro: "On behalf of hundreds of millions of users, we would like to thank the
@@ -183,3 +692,11 @@ verification:
     "must not proceed further" rule.
     No safe harbour, no response commitment and no policy date were found.
     Fields set to unknown or [] were "not found" or not assessed, not "absent".
+    Schema v0.2 migration (2026-12-19, AI-assisted, no new page reads): added schema_version,
+    retrieval states, ids and tiers, 10 unspecified scope entries (one per host pattern), 3
+    exclusions moved from prohibited_activities, one advice statement, the form channel status, 34
+    period-form Hall of Fame acknowledgements (one per entry counted per year heading) and the
+    correction_log. The PGP key file's URL is not on file, so pgp_key_url is null and the key is not
+    listed as a source. The certificate is not linked to the bounty (it applies when no bounty is
+    paid). human_read_on is null everywhere; no human has read any source. The scope entries and
+    exclusion quotes need a human check against the live pages.

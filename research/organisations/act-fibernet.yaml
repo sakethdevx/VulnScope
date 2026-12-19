@@ -1,8 +1,11 @@
 # DRAFT research record - NOT verified, NOT an authorisation. See verification.notes.
 # Prepared with AI assistance; pages read 2026-12-18 (first pass and a reconciliation pass).
 # Every quote below was read by an AI assistant (quotes kept short) and has NOT been re-checked by a human.
+# Migrated from schema v0.1 to v0.2 on 2026-12-19 (AI-assisted, no new page reads).
 # The original prose draft is research/organisations/act-fibernet.md (unchanged). It said no bounty
 # was established; the page says otherwise, and the page contradicts itself. Both are preserved below.
+
+schema_version: "0.2"
 
 identity:
   id: act-fibernet
@@ -14,12 +17,20 @@ identity:
 policy_sources:
   - kind: bounty_program
     url: https://www.actcorp.in/legal/bug-bounty
+    retrieval_status: read_complete
+    attempted_on: 2026-12-18
     retrieved_on: 2026-12-18
+    retrieval_note: "Read as converted markup; script-rendered content may be missing."
     content_sha256: null
+    human_read_on: null
   - kind: security_policy          # the "Disclaimer" page, which carries the Vulnerability Disclosure Policy text
     url: https://www.actcorp.in/legal/disclaimer
+    retrieval_status: read_complete
+    attempted_on: 2026-12-18
     retrieved_on: 2026-12-18
+    retrieval_note: "Read as converted markup. A linked 'Bug Bounty Program Terms' PDF was not opened and is not listed here because its URL is not on file."
     content_sha256: null
+    human_read_on: null
 
 disclosure_policy:
   policy_url: https://www.actcorp.in/legal/bug-bounty
@@ -33,32 +44,53 @@ disclosure_policy:
 
 recognition_mechanisms:
   # CONFLICT preserved (docs/organisation-research-protocol.md section 3 does not cover a
-  # contradiction inside one recognition clause; the more restrictive reading is "discretionary").
-  # The next three entries are all bounty statements from the same policy:
-  - type: bounty
+  # contradiction inside one recognition clause). The first three entries are all bounty
+  # statements from the same policy; they are linked by conflicts_with and the weakest wins:
+  # the effective commitment of all three is discretionary.
+  - id: bounty-award-schedule
+    type: bounty
     commitment: explicit
-    conditions: "CONFLICTS with the next two entries. Item 3 of 'Bug Bounty Awards'. Schedule on the same page: Critical (P1) 25,000 INR; High (P2) 15,000 INR; Medium (P3) 10,000 INR; Low (P4) 5,000 INR. Also: 'Awards are limited to one (1) bounty award per eligible root-cause vulnerability.' and 'ACT will award a bounty award for the first eligible report of a security vulnerability.' Participants bear their own tax liability."
+    conditions: "CONFLICTS with the next two entries (declared in conflicts_with). Item 3 of 'Bug Bounty Awards'. Schedule on the same page: Critical (P1) 25,000 INR; High (P2) 15,000 INR; Medium (P3) 10,000 INR; Low (P4) 5,000 INR. Also: 'Awards are limited to one (1) bounty award per eligible root-cause vulnerability.' and 'ACT will award a bounty award for the first eligible report of a security vulnerability.' Participants bear their own tax liability."
+    depends_on: []
+    conflicts_with:
+      - bounty-sole-discretion
+      - bounty-not-obliged
+    tiers: []
     opt_out_of_credit: unknown
     source_url: https://www.actcorp.in/legal/bug-bounty
     quote: "ACT will award a bounty from ₹5000 to ₹25,000 Indian Rupees depending on the vulnerability type and originality, quality, and content of the report."
     retrieved_on: 2026-12-18
-  - type: bounty
+  - id: bounty-sole-discretion
+    type: bounty
     commitment: discretionary
-    conditions: "Sole-discretion terms on the same page. Eligibility and amount: this entry's quote. Payment: 'Bounty award arrangements under this program, including but not limited to the timing, bounty amount and form of payments, are at ACT’s sole discretion and will be made on a case-by-case basis [...]'. Submissions: 'ACT, at its sole discretion, may reject any submission that we determine does not meet these criteria above [...]'."
+    conditions: "Sole-discretion terms on the same page; linked to the first entry by conflicts_with. Eligibility and amount: this entry's quote. Payment: 'Bounty award arrangements under this program, including but not limited to the timing, bounty amount and form of payments, are at ACT’s sole discretion and will be made on a case-by-case basis [...]'. Submissions: 'ACT, at its sole discretion, may reject any submission that we determine does not meet these criteria above [...]'."
+    depends_on: []
+    conflicts_with:
+      - bounty-award-schedule
+    tiers: []
     opt_out_of_credit: unknown
     source_url: https://www.actcorp.in/legal/bug-bounty
     quote: "Eligibility for any bug bounty award and award amount determinations are made at ACT’s sole discretion."
     retrieved_on: 2026-12-18
-  - type: bounty
+  - id: bounty-not-obliged
+    type: bounty
     commitment: discretionary
-    conditions: "CONFLICTS with the first entry. Found in the Vulnerability Disclosure Policy 'Program Exclusions' item 5 on the bug-bounty page; the same sentence is repeated on the disclaimer page."
+    conditions: "CONFLICTS with the first entry (declared in conflicts_with). Found in the Vulnerability Disclosure Policy 'Program Exclusions' item 5 on the bug-bounty page; the same sentence is repeated on the disclaimer page."
+    depends_on: []
+    conflicts_with:
+      - bounty-award-schedule
+    tiers: []
     opt_out_of_credit: unknown
     source_url: https://www.actcorp.in/legal/bug-bounty
     quote: "We are not obliged to provide remuneration, fee or rewards for any vulnerability disclosure – such action remains in our full discretion."
     retrieved_on: 2026-12-18
-  - type: hall_of_fame
+  - id: hall-of-fame
+    type: hall_of_fame
     commitment: unknown
     conditions: "Two AI reads found no Hall of Fame, public credit, certificate or CVE-credit wording; `absent` only after a human's complete read. The only acknowledgement wording is a response promise: 'we will do our best acknowledge your report and work towards fixing the identified issues at the earliest.'"
+    depends_on: []
+    conflicts_with: []
+    tiers: []
     opt_out_of_credit: unknown
     source_url: https://www.actcorp.in/legal/bug-bounty
     quote: null
@@ -66,10 +98,18 @@ recognition_mechanisms:
 
 prior_acknowledgements: []         # none seen on the cited pages; no list was looked for elsewhere; [] does not mean "none exist"
 
-# Not recorded as structured entries: the schema requires a testing `mode` (whitebox | blackbox)
-# and the policy states none, so recording one would be an inference. The scope wording is kept
-# verbatim in verification.notes. [] does NOT mean "no assets".
-permitted_assets: []
+# Scope information only. `unspecified` means the policy lists the asset as in scope and states no
+# testing method; it grants NO permission and never becomes a manifest mode.
+permitted_assets:
+  - asset: "applications and services that ACT provides"
+    mode: unspecified
+    quote: "This Disclosure program includes every applications and services that ACT provides including any product that ACT may provide as part of its Services."
+    source_url: https://www.actcorp.in/legal/bug-bounty
+    notes: "Catch-all wording with no asset list and no testing method. The bounty section's 'Eligible ACT branded products and technologies' also has no list. Grants no permission."
+
+# [] means "none recorded", not "none exist". ACT's rule against testing other entities' systems
+# stays under prohibited_activities (it is worded as an act the reporter must not do).
+exclusions: []
 
 prohibited_activities:
   - activity: accessing-others-data
@@ -91,25 +131,99 @@ prohibited_activities:
     quote: "We do not entertain and authorize security research or vulnerability testing of any other entity and consider such acts to be a violation of ACT's Bug Bounty Program Policy."
     source_url: https://www.actcorp.in/legal/bug-bounty
 
+# The other researcher-eligibility conditions the AI reads saw (age, employer approval, employment
+# history, offence record) exist only as paraphrase in verification.notes; no verbatim quote is on
+# file, so none is recorded here.
+eligibility_conditions:
+  - kind: first_reporter
+    quote: "ACT will award a bounty award for the first eligible report of a security vulnerability."
+    source_url: https://www.actcorp.in/legal/bug-bounty
+    notes: "Also quoted in the bounty-award-schedule entry's conditions."
+
 reporting:
+  channels_status: listed
   channels:
     - kind: email
       address_or_url: cybersecurity@actcorp.in
       encrypted: unknown           # the page requires encrypted email but the method is not specified: it says ACT will work with the reporter to identify one
   pgp_fingerprint: null
+  pgp_key_url: null
   expected_content:                # paraphrased by the AI read, not verbatim; re-check
     - "name of the ACT product or technology and version"
     - "detailed description"
     - "proof-of-concept (POC) reproducing the issue"
   language: en
-  response_targets:                # page: "...we will try to provide our inputs within 5 working days." - unit, stage and best-effort wording do not fit these fields; left unknown
+  response_targets:                # the page's "5 working days" wording is working days and best effort: see response_statements
     ack_days: unknown
     triage_days: unknown
     fix_days: unknown
+  response_statements:
+    - stage: unspecified           # "inputs", not named as acknowledgement, triage or fix
+      days: 5
+      day_type: working
+      strength: best_effort
+      quote: "Providing clear and concise steps to reproduce the issue will help us to expedite the response and we will try to provide our inputs within 5 working days."
+      source_url: https://www.actcorp.in/legal/bug-bounty
 
 responsiveness_evidence: []
 
 blockers: []                       # none assessed by a human
+
+correction_log:
+  - logged_on: 2026-12-19
+    found_on: 2026-12-18
+    kind: reader_error
+    field: permitted_assets.mode
+    was: "applications and services that ACT provides: mode blackbox, written because the v0.1 enum had no other value."
+    now: "The entry is recorded with mode: unspecified (listed as in scope, no testing method stated)."
+    found_by: ai_assisted_reconciliation
+    source_url: https://www.actcorp.in/legal/bug-bounty
+    evidence: "The v0.1 record's own comment said the policy does not state a method, and the reconciliation read found no testing-method wording (findings R17). The structured entry was removed on 2026-12-18 and is restored here as unspecified."
+  - logged_on: 2026-12-19
+    found_on: 2026-12-18
+    kind: reader_error
+    field: disclosure_policy.safe_harbour_quote
+    was: "We would not initiate any legal action or lawsuit against you if you legitimately report any security vulnerability [...] in compliance with the terms and conditions of this Policy"
+    now: "The complete sentence, including 'issue or potential security vulnerability issue' and the final full stop."
+    found_by: ai_assisted_reconciliation
+    source_url: https://www.actcorp.in/legal/bug-bounty
+    evidence: "The reconciliation read of the same page returned the complete sentence; the omitted words are part of the same sentence (findings R12, R14)."
+  - logged_on: 2026-12-19
+    found_on: 2026-12-18
+    kind: reader_error
+    field: recognition_mechanisms.bounty-award-schedule.quote
+    was: "ACT will award a bounty from ₹5000 to ₹25,000 Indian Rupees depending on the vulnerability type"
+    now: "The complete sentence, which continues 'and originality, quality, and content of the report.'"
+    found_by: ai_assisted_reconciliation
+    source_url: https://www.actcorp.in/legal/bug-bounty
+    evidence: "The first-pass quote was a fragment of a longer sentence; the reconciliation read returned the full sentence (findings R12)."
+  - logged_on: 2026-12-19
+    found_on: 2026-12-18
+    kind: reader_error
+    field: recognition_mechanisms.bounty-not-obliged.quote
+    was: "We are not obliged to provide remuneration, fee or rewards for any vulnerability disclosure"
+    now: "The complete sentence, which continues '- such action remains in our full discretion.'"
+    found_by: ai_assisted_reconciliation
+    source_url: https://www.actcorp.in/legal/bug-bounty
+    evidence: "The first-pass quote was a fragment of a longer sentence; the reconciliation read returned the full sentence (findings R12)."
+  - logged_on: 2026-12-19
+    found_on: 2026-12-18
+    kind: reader_error
+    field: prohibited_activities.public-disclosure-before-fix.quote
+    was: "You shall not disclose any vulnerability with any 3rd Party or to any public at large [...] without prior written consent from ACT"
+    now: "The complete sentence, including 'including through any social network, public / media'."
+    found_by: ai_assisted_reconciliation
+    source_url: https://www.actcorp.in/legal/bug-bounty
+    evidence: "The first-pass quote omitted part of the sentence with [...]; the reconciliation read returned the omitted words (findings R12)."
+  - logged_on: 2026-12-19
+    found_on: 2026-12-18
+    kind: reader_error
+    field: prohibited_activities.testing-other-entities-systems.quote
+    was: "not entertain and authorize security research or vulnerability testing of any other entity"
+    now: "The complete sentence, which begins 'We do not entertain...' and ends '...a violation of ACT's Bug Bounty Program Policy.'"
+    found_by: ai_assisted_reconciliation
+    source_url: https://www.actcorp.in/legal/bug-bounty
+    evidence: "The first-pass quote was a fragment of a longer sentence; the reconciliation read returned the full sentence (findings R12)."
 
 verification:
   status: draft
@@ -137,12 +251,15 @@ verification:
     "shall not be applicable if your security research involves the networks, systems, information,
     applications, devices, products, or services of another entity (which is not ACT)."; and, in
     item 9 of the eligibility criteria, "It is clarified that, any vulnerability security testing done
-    in compliance with this Policy shall be deemed to be authorised by ACT."
-    Response wording (not mapped): "Providing clear and concise steps to reproduce the issue will help
-    us to expedite the response and we will try to provide our inputs within 5 working days."
+    in compliance with this Policy shall be deemed to be authorised by ACT." This record does not
+    treat that sentence as a permission, a testing method or a scope.
+    Response wording (also recorded as an informational statement): "Providing clear and concise
+    steps to reproduce the issue will help us to expedite the response and we will try to provide our
+    inputs within 5 working days."
     Disclaimer page (https://www.actcorp.in/legal/disclaimer, title "Disclaimer"): contains an
     Intellectual Property notice and the Vulnerability Disclosure Policy text, and links a "Bug Bounty
-    Program Terms" PDF (not read; hosted on a host named preprod.actcorp.in). Differences from the
+    Program Terms" PDF (not read; hosted on a host named preprod.actcorp.in; its URL is not on file,
+    so it is not listed in policy_sources). Differences from the
     bug-bounty page, as reported: the disclaimer has no bounty schedule, no safe-harbour sentence, no
     5-working-day wording, no eligibility criteria and no encryption requirement; its only reward
     wording is the "not obliged" exclusion; the introductory sentence differs slightly ("our Services"
@@ -158,3 +275,11 @@ verification:
     No policy date was found on either page.
     Fields set to unknown or [] were "not found" or not assessed, not "absent".
     Homepage derived from the cited URL.
+    Schema v0.2 migration (2026-12-19, AI-assisted, no new page reads): added schema_version,
+    retrieval states, ids and relationships, the unspecified scope entry, one first-reporter
+    eligibility condition, a best-effort response statement, channels_status and the correction_log.
+    The three bounty statements are linked by conflicts_with (the first entry conflicts with each of
+    the other two; that the sole-discretion entry conflicts with the first is the migration's
+    reading of this record's earlier text, for a human to confirm). Their effective commitment is
+    computed as discretionary. safe_harbour stays explicit, flagged for human confirmation.
+    human_read_on is null everywhere; no human has read any source.

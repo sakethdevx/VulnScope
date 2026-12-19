@@ -1,9 +1,12 @@
-# Phase 0 pilot findings (working notes, v1)
+# Phase 0 pilot findings (working notes, v2)
 
 Status: **working notes for the pilot review.** Nothing here changes the
 [schema](schemas/organisation.md), the [rubric](recognition-scoring.md) or the
 [research protocol](organisation-research-protocol.md). They are inputs to the revision that closes Phase 0
-(protocol section 9). v0 written 2026-12-18; v1 is the evidence-reconciliation pass of the same day.
+(protocol section 9). v0 written 2026-12-18; v1 is the evidence-reconciliation pass of the same day;
+v2 (2026-12-19) appends sections 8 and 9: the disposition register and the Stage 2 migration notes.
+**Sections 1 to 7 are the v1 text, kept unchanged as the audit trail**; where they say "open", section 8 gives
+the current status.
 
 ## 1. Records and what was read
 
@@ -132,3 +135,86 @@ These are not schema problems. They affect whether these organisations are suita
 - **Fields the schema lacked:** S4 to S6, S12, S13, S15, S17.
 - **Rubric profile versus the researcher's judgement:** cannot be assessed until a human verifies at least one record. The original prose drafts carried
   priority judgements ("high-priority", "strong candidate"); those were removed from the records.
+
+## 8. Disposition register (added in v2, 2026-12-19)
+
+Every schema gap (S1 to S19) and protocol gap (P1 to P7) from sections 4 and 5, with the disposition approved for schema v0.2 and
+protocol v0.2 (committed as `77ff514`) and what the Stage 2 migration of the five records did with it. "Open" means something still needs work or a
+human decision; it does not mean the disposition was wrong. Nothing in this register verifies anything: all five records remain `draft`, with
+`verified_by`, `verified_on` and every `human_read_on` null and `prepared_with_ai: true`.
+
+| Item | Disposition | Outcome in the migrated records | Status |
+|---|---|---|---|
+| S1 | Adopted: `published_period` (text as printed, with start and end dates) | Paytm: 34 year-period entries (2026: 2, 2025: 1, 2024: 1, 2021: 3, 2020: 3, 2019: 3, 2018: 6, 2017: 15). ImpactGuru: 5 entries, the counts on file for its two newest headings. The other 59 ImpactGuru entries have no period on file and are not recorded | Adopted; ImpactGuru list partly recorded |
+| S2 | Adopted: `subject` nullable; `credited_as: unknown` documented | Names are not captured anywhere; `subject: null` where the page shows none | Closed |
+| S3 | Adopted: `retrieval_status` with `unreadable` | Zepto's policy page is a source with `retrieval_status: unreadable`, attempted 2026-12-18, nothing retrieved. The `retrieved_on: null` deviation is gone (permitted because the commitment is `unknown`) | Closed |
+| S4 | Adopted: `unspecified` testing mode | Scope entries written only from quotes already on file: WHO 1, ImpactGuru 2, Paytm 10, ACT 1, Zepto none. All are `unspecified`: scope information that grants no permission and never becomes a manifest mode | Closed |
+| S5 | Adopted: `exclusions` | Moved from `prohibited_activities`: WHO 1, ImpactGuru 2, Paytm 3. ACT's "other entities" rule and WHO's "social engineering" item stay as prohibited activities, because their wording or origin is not clearly an exclusion | Closed; a human may reclassify |
+| S6 | Adopted: `exclusions` (kind `report_type`) | WHO automated reports; Paytm scanner reports and the 90-day CVE rule | Closed |
+| S7 | Adopted: `response_statements`, informational and not scored | Paytm 1 (`advice`), ACT 1 (`best_effort`, working days), ImpactGuru 1 (`best_effort`; the scalar `triage_days: 3` is kept) | Closed |
+| S8 | Adopted: `depends_on` | ImpactGuru's Hall of Fame and certificate are `explicit` (what their quote says) and depend on the bounty; the computed effective commitment is `discretionary` | Closed |
+| S9 | Adopted: `conflicts_with` | ACT's three bounty statements are linked; the computed effective commitment of each is `discretionary`. The link between the sole-discretion statement and the schedule statement is the migration's reading of the earlier text | Closed; a human confirms that link |
+| S10 | Adopted as a protocol rule: ambiguous wording is quoted, the weaker plausible reading is noted, and a human resolves it | WHO unchanged: "(at their discretion)" reads as the reporter's discretion | Open: needs a human |
+| S11 | Adopted: `restricted` and definitions | All five `public_disclosure_permitted` stay `unknown`. WHO's 90-day sentence also says "or until public disclosure of the vulnerability has been made on this website", which a human must map; nothing was inferred | Open: needs a human |
+| S12 | Adopted: `eligibility_conditions` | Only conditions with a verbatim quote on file were recorded: ACT's first-reporter sentence and Paytm's Hall of Fame condition. Age, employer approval, declarations, UPI-only payment, individual-only and similar conditions exist only as paraphrase and are not recorded | Open: needs verbatim quotes |
+| S13 | **Part adopted:** `tiers`. **Deferred:** structured amounts, currency and payment method (no rubric criterion uses them) | Paytm's certificate carries its five tiers as printed; amounts stay in quotes and notes | **Open (deferred part)** |
+| S14 | **Deferred:** one instance; `other` plus a note suffices | WHO stays `kind: other` | **Open (deferred)** |
+| S15 | Adopted: `not_attempted` sources | No entry was written. The ACT "Bug Bounty Program Terms" PDF and the Paytm PGP key file are known to matter, but their URLs are not on file and none may be guessed | Open: needs the URLs |
+| S16 | Adopted as a documented convention (`address_or_url: unknown`) | ImpactGuru unchanged | Closed |
+| S17 | Adopted: channel `kind: form` and `pgp_key_url` | Paytm's channel is a `form`; its `pgp_key_url` is `null` because the key link is not on file; `encrypted: unknown` is kept | Open: needs the key URL |
+| S18 | Adopted as a protocol rule: a quote is a complete sentence or ends in `[...]` | Quotes that begin mid-sentence were left out of structured fields and stay in notes (WHO's first scope sentence; ACT's "we will do our best acknowledge..."). See observation O1 | Closed |
+| S19 | Adopted as a convention: one wording is the quote, the variant goes in `conditions` | ImpactGuru unchanged | Closed; revisit after the pilot |
+| P1 | Adopted: protocol section 1a (AI-assisted work, with limits) | The pilot's AI reads are recorded as `prepared_with_ai: true` and `ai_assisted_reconciliation` | Closed |
+| P2 | Adopted: an AI "not found" is never recorded as `absent` or `false` | Applied to WHO's bounty (see 9.1, choice 1) | Closed |
+| P3 | Adopted: `read_partial` and `unreadable` states | WHO researcher list and ImpactGuru Hall of Fame are `read_partial`; Zepto is `unreadable` | Closed |
+| P4 | Adopted: prose notes are not records | The five `.md` drafts are unchanged and archived | Closed |
+| P5 | Adopted: the quote checklist (contiguous, complete or `[...]`) | See S18 | Closed |
+| P6 | **Part adopted:** stdlib-only record tests now; the full structural validator stays a Phase 1b required test | `tests/test_docs_consistency.py` checks the five records line by line (schema version, drafts, human fields, retrieval states, references and effective commitments, periods, correction log, secrets) | Open (Phase 1b) |
+| P7 | Adopted: `correction_log`, reader error versus policy change | 13 entries backfilled from facts documented in section 2 and git history, all `reader_error`, `ai_assisted_reconciliation` | Closed |
+
+## 9. Stage 2 migration notes (2026-12-19)
+
+The five records were migrated from schema v0.1 to v0.2 with **no new page reads and no contact**. Structured entries were written only from
+text already on file in the records and in git history (commits `cf5827f` and `bfa19f3`). The five `.md` drafts and the scope manifest are unchanged.
+
+### 9.1 Choices made during the migration (each can be reversed by a human)
+
+1. **WHO bounty `absent` became `unknown`.** `absent` needs a complete human read; the v0.1 value came from an AI "not found". The "pro bono" sentence
+   stays in `conditions`. Logged in WHO's `correction_log` as a `reader_error`, because none of the three log kinds describes "certainty overstated".
+2. **Retrieval states.** `read_complete` means the tool returned the whole page text with no truncation reported; script and obfuscation caveats are
+   in `retrieval_note`. `read_partial` is used where truncation or unconfirmed completeness is documented (WHO researcher list, ImpactGuru Hall of Fame).
+3. **Quotes that begin mid-sentence** are not used in structured fields. Bare list items (an asset bullet, an exclusion bullet) are used as recorded
+   and are flagged for a human check.
+4. **Exclusions** moved out of `prohibited_activities` as listed in S5 and S6.
+5. **Relationships.** Paytm's certificate is not linked to its bounty (it is issued when no bounty is paid). ImpactGuru's introductory "we offer a
+   monetary reward" statement stays in the bounty's `conditions`, because its quote is not confirmed as a complete sentence; the effective commitment would be the same.
+6. **ImpactGuru triage.** The scalar `triage_days: 3` is kept, and a `best_effort` statement records the "will try" strength beside it.
+
+### 9.2 Still open after the migration
+
+- A human must read every cited source before any record can be `verified`; every `human_read_on` is null.
+- URLs for the ACT terms PDF and the Paytm PGP key file (S15, S17).
+- Verbatim quotes for researcher-eligibility conditions (S12).
+- The 59 ImpactGuru Hall of Fame entries without a period on file; the unread 48% of WHO's researcher list.
+- Zepto's policy text (everything in its record is `unknown`).
+- Disclosure mappings (S11), WHO's discretion wording (S10), the classification of ACT's safe-harbour sentence, and the real blockers (all `blockers: []`
+  because no human has assessed them). D1 to D5 in section 6 still apply.
+- Structured reward amounts (S13) and a `kind` for intergovernmental agencies (S14), both deferred.
+- `research/organisations/README.md` still says the records "are being migrated to v0.2"; it was outside Stage 2's scope and needs a one-sentence update.
+
+### 9.3 Counts after migration
+
+| Record | Sources | Mechanisms | Acknowledgements | Scope entries (`unspecified`) | Exclusions | Eligibility | Statements | Log entries |
+|---|---|---|---|---|---|---|---|---|
+| who | 2 (1 complete, 1 partial) | 2 | 6 | 1 | 1 | 0 | 0 | 2 |
+| impactguru | 2 (1 complete, 1 partial) | 3 | 5 | 2 | 2 | 0 | 1 | 3 |
+| zepto | 1 (unreadable) | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paytm | 4 (complete) | 3 | 34 | 10 | 3 | 1 | 1 | 2 |
+| act-fibernet | 2 (complete) | 4 | 0 | 1 | 0 | 1 | 1 | 6 |
+
+### 9.4 Observations
+
+- **O1. Leading fragments.** The quote rule covers a quote that stops mid-sentence (`[...]`) but not one that starts mid-sentence. The migration
+  avoided such quotes; the protocol could say so explicitly in the Phase 0 closing revision.
+- **O2. Rubric reading (unchanged).** All scope entries are `unspecified`, so C2 and C5 cannot be earned and the earlier reading in D4 still holds; this
+  is a reading, not a score, and no thresholds or points were touched.

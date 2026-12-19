@@ -1,9 +1,12 @@
 # DRAFT research record - NOT verified, NOT an authorisation. See verification.notes.
 # Prepared with AI assistance; pages read 2026-12-18 (first pass and a reconciliation pass).
 # Every quote below was read by an AI assistant and has NOT been re-checked by a human.
+# Migrated from schema v0.1 to v0.2 on 2026-12-19 (AI-assisted, no new page reads).
 # The original prose draft is research/organisations/impactguru.md (unchanged).
 # The bug-bounty page displays a shared test-portal credential. It is deliberately NOT recorded
 # anywhere, and nothing here uses or visits that portal.
+
+schema_version: "0.2"
 
 identity:
   id: impactguru
@@ -15,12 +18,20 @@ identity:
 policy_sources:
   - kind: bounty_program
     url: https://www.impactguru.com/bug-bounty
+    retrieval_status: read_complete
+    attempted_on: 2026-12-18
     retrieved_on: 2026-12-18
+    retrieval_note: "Read as converted markup. The contact address is hidden by an email-protection script and was not obtained."
     content_sha256: null
+    human_read_on: null
   - kind: hall_of_fame
     url: https://www.impactguru.com/hall-of-fame
+    retrieval_status: read_partial
+    attempted_on: 2026-12-18
     retrieved_on: 2026-12-18
+    retrieval_note: "Fetched once; 64 name entries were obtained, but the page may be script-rendered and its completeness is unconfirmed."
     content_sha256: null
+    human_read_on: null
 
 disclosure_policy:
   policy_url: https://www.impactguru.com/bug-bounty
@@ -33,39 +44,129 @@ disclosure_policy:
   requires_account_or_platform: unknown
 
 recognition_mechanisms:
-  - type: bounty
+  - id: bounty
+    type: bounty
     commitment: discretionary
-    conditions: "The page's introduction also says 'To show our appreciation for the security researchers, we offer a monetary reward for all valid security issues based on the severity impact and complexity of the same'. Both statements are on the same page; no amount, range or currency is published."
+    conditions: "The page's introduction also says 'To show our appreciation for the security researchers, we offer a monetary reward for all valid security issues based on the severity impact and complexity of the same'. Both statements are on the same page; no amount, range or currency is published. The introduction's wording is kept here, not as a second entry, because its quote is not confirmed as a complete sentence; the effective commitment would be the same."
+    depends_on: []
+    conflicts_with: []
+    tiers: []
     opt_out_of_credit: unknown
     source_url: https://www.impactguru.com/bug-bounty
     quote: "ImpactGuru provides rewards to vulnerability reporters at its discretion."
     retrieved_on: 2026-12-18
-  - type: hall_of_fame
-    commitment: discretionary      # human to decide: could be read as explicit-but-conditional; see conditions
-    conditions: "Promised 'along with' a monetary reward, and the reward itself is at ImpactGuru's discretion. The same page words it differently in the Targets-in-scope introduction: 'along with the monetary reward, the individual will be given a certificate and also a honourable mention in our Hall of Fame'. The quote is the Bounty-section wording."
+  - id: hall-of-fame
+    type: hall_of_fame
+    commitment: explicit           # what the quote says ("will"); the effective commitment is computed from depends_on and is discretionary
+    conditions: "Promised 'along with' a monetary reward, and the reward itself is at ImpactGuru's discretion (hence depends_on bounty). The same page words it differently in the Targets-in-scope introduction: 'along with the monetary reward, the individual will be given a certificate and also a honourable mention in our Hall of Fame'. The quote is the Bounty-section wording."
+    depends_on:
+      - bounty
+    conflicts_with: []
+    tiers: []
     opt_out_of_credit: unknown
     source_url: https://www.impactguru.com/bug-bounty
     quote: "Along with monetary reward, the individual will also be given a certificate and an honourable mention in our Hall of Fame"
     retrieved_on: 2026-12-18
-  - type: other                    # certificate
-    commitment: discretionary      # same dependency as the Hall of Fame entry
+  - id: certificate
+    type: other                    # certificate
+    commitment: explicit           # what the quote says; effective commitment is discretionary via depends_on
     conditions: "Certificate, promised in the same sentence as the Hall of Fame mention (both wordings are given on the Hall of Fame entry)."
+    depends_on:
+      - bounty
+    conflicts_with: []
+    tiers: []
     opt_out_of_credit: unknown
     source_url: https://www.impactguru.com/bug-bounty
     quote: "Along with monetary reward, the individual will also be given a certificate and an honourable mention in our Hall of Fame"
     retrieved_on: 2026-12-18
 
-# The separate Hall of Fame page is a real list (64 name entries, 2021 to 2026) but it groups
-# entries under quarter-range headings (newest: "July 2026 - September 2026", 4 entries; then
-# "April 2026 - June 2026", 1 entry) with no per-entry date, subject or award detail. The schema
-# requires a full published_on date and a subject, so nothing is recorded as structured entries
-# rather than inventing a date. [] does NOT mean "none". See verification.notes.
-prior_acknowledgements: []
+# The separate Hall of Fame page is a real list (64 name entries, 2021 to 2026) grouped under
+# quarter-range headings with no per-entry date, subject or award detail. Only the counts for the
+# two newest headings are on file (4 and 1), so only those 5 entries are recorded; the other 59
+# have no period on file and are NOT recorded. [] / a short list does NOT mean "no more exist".
+# Names are not captured.
+prior_acknowledgements:
+  - kind: hall_of_fame
+    url: https://www.impactguru.com/hall-of-fame
+    published_on: null
+    published_period:
+      as_printed: "July 2026 - September 2026"
+      starts_on: 2026-07-01
+      ends_on: 2026-09-30
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://www.impactguru.com/hall-of-fame
+    published_on: null
+    published_period:
+      as_printed: "July 2026 - September 2026"
+      starts_on: 2026-07-01
+      ends_on: 2026-09-30
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://www.impactguru.com/hall-of-fame
+    published_on: null
+    published_period:
+      as_printed: "July 2026 - September 2026"
+      starts_on: 2026-07-01
+      ends_on: 2026-09-30
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://www.impactguru.com/hall-of-fame
+    published_on: null
+    published_period:
+      as_printed: "July 2026 - September 2026"
+      starts_on: 2026-07-01
+      ends_on: 2026-09-30
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
+  - kind: hall_of_fame
+    url: https://www.impactguru.com/hall-of-fame
+    published_on: null
+    published_period:
+      as_printed: "April 2026 - June 2026"
+      starts_on: 2026-04-01
+      ends_on: 2026-06-30
+    credited_as: unknown
+    subject: null
+    independent: unknown
+    observed_on: 2026-12-18
 
-# Not recorded as structured entries: the schema requires a testing `mode` (whitebox | blackbox)
-# and the policy states none, so recording one would be an inference. The scope lists are kept
-# verbatim in verification.notes. [] does NOT mean "no assets".
-permitted_assets: []
+# Scope information only. `unspecified` means the policy lists the asset as in scope and states no
+# testing method; it grants NO permission and never becomes a manifest mode.
+permitted_assets:
+  - asset: whitehat.impactguru.com
+    mode: unspecified
+    quote: "whitehat.impactguru.com"
+    source_url: https://www.impactguru.com/bug-bounty
+    notes: "Listed under Targets in scope; no testing method is stated. The same bullet shows a shared test-portal credential, which is NOT recorded and must not be used. Grants no permission."
+  - asset: "ImpactGuru Mobile app (Android | IOS)"
+    mode: unspecified
+    quote: "ImpactGuru Mobile app (Android | IOS)"
+    source_url: https://www.impactguru.com/bug-bounty
+    notes: "Listed under Targets in scope; no store identifiers and no testing method are stated. Grants no permission."
+
+exclusions:
+  - kind: environment
+    item: sandbox-and-staging-environments
+    quote: "All the sandbox and staging environments are out of scope."
+    source_url: https://www.impactguru.com/bug-bounty
+    notes: "Recorded in v0.1 as prohibited_activities.testing-sandbox-or-staging; moved here."
+  - kind: asset
+    item: external-services-not-controlled-by-impactguru
+    quote: "All external services / software, which are not managed or controlled by ImpactGuru are considered as out of scope / ineligible for recognition."
+    source_url: https://www.impactguru.com/bug-bounty
+    notes: "Recorded in v0.1 as prohibited_activities.testing-external-services; moved here."
 
 prohibited_activities:
   - activity: automated-scanning
@@ -92,31 +193,68 @@ prohibited_activities:
   - activity: breach-of-confidentiality
     quote: "You are bound by utmost confidentiality with ImpactGuru."
     source_url: https://www.impactguru.com/bug-bounty
-  - activity: testing-sandbox-or-staging
-    quote: "All the sandbox and staging environments are out of scope."
-    source_url: https://www.impactguru.com/bug-bounty
-  - activity: testing-external-services
-    quote: "All external services / software, which are not managed or controlled by ImpactGuru are considered as out of scope / ineligible for recognition."
-    source_url: https://www.impactguru.com/bug-bounty
+
+# [] means "none recorded", not "none exist". The conditions the AI reads saw (first reporter only,
+# individuals not organisations, verify the fix, supply extra information) exist only as paraphrase
+# in verification.notes; no verbatim quote is on file, so none is recorded here.
+eligibility_conditions: []
 
 reporting:
+  channels_status: listed
   channels:
     - kind: email
       address_or_url: unknown      # address is hidden by an email-protection script on the page; a human reads it in a browser
       encrypted: unknown
   pgp_fingerprint: null
+  pgp_key_url: null
   expected_content:
     - "concise Proof-of-Concept (PoC)"
     - "clear reproduction steps"
   language: en
   response_targets:
     ack_days: unknown
-    triage_days: 3                 # page: "Our team will try to triage all reports within three days from the date of submission" (best effort)
+    triage_days: 3                 # page: "Our team will try to triage all reports within three days from the date of submission" (best effort, see response_statements)
     fix_days: unknown
+  response_statements:
+    - stage: triage
+      days: 3
+      day_type: unspecified
+      strength: best_effort
+      quote: "Our team will try to triage all reports within three days from the date of submission [...]"
+      source_url: https://www.impactguru.com/bug-bounty
 
 responsiveness_evidence: []
 
 blockers: []                       # none assessed by a human
+
+correction_log:
+  - logged_on: 2026-12-19
+    found_on: 2026-12-18
+    kind: reader_error
+    field: permitted_assets.mode
+    was: "whitehat.impactguru.com: mode blackbox (a method the policy does not state; the v0.1 enum had no other value)."
+    now: "The entry is recorded with mode: unspecified (listed as in scope, no testing method stated)."
+    found_by: ai_assisted_reconciliation
+    source_url: https://www.impactguru.com/bug-bounty
+    evidence: "Findings R17 and S4: the reconciliation read found no testing-method wording, so the mode had been inferred. The structured entry was removed on 2026-12-18 and is restored here as unspecified."
+  - logged_on: 2026-12-19
+    found_on: 2026-12-18
+    kind: reader_error
+    field: permitted_assets.mode
+    was: "ImpactGuru Mobile app (Android | IOS): mode blackbox (a method the policy does not state; the v0.1 enum had no other value)."
+    now: "The entry is recorded with mode: unspecified (listed as in scope, no testing method stated)."
+    found_by: ai_assisted_reconciliation
+    source_url: https://www.impactguru.com/bug-bounty
+    evidence: "Same as the previous entry: the policy states no testing method (findings R17)."
+  - logged_on: 2026-12-19
+    found_on: 2026-12-18
+    kind: reader_error
+    field: prohibited_activities.automated-scanning.quote
+    was: "Do not use scanners or automated tools to find vulnerabilities since they're noisy."
+    now: "The same sentence plus the sentence that follows it: Doing so will invalidate your submission and you will be completely banned from the Program."
+    found_by: ai_assisted_reconciliation
+    source_url: https://www.impactguru.com/bug-bounty
+    evidence: "The reconciliation read of the same page returned the following sentence, which states the consequence; the earlier text is contained in the new quote verbatim."
 
 verification:
   status: draft
@@ -155,3 +293,12 @@ verification:
     Fields set to unknown or [] were "not found" or not assessed, not "absent".
     Homepage derived from the cited URL; legal name "Impact Guru Technology Ventures Pvt Ltd"
     appears only in the original draft and is not confirmed.
+    Schema v0.2 migration (2026-12-19, AI-assisted, no new page reads): added schema_version,
+    retrieval states, ids and relationships, the unspecified scope entries, exclusions,
+    channels_status, a best-effort triage statement, 5 period-form acknowledgements and the
+    correction_log. The Hall of Fame and certificate entries are now `explicit` (what their quote
+    says) with depends_on bounty; their effective commitment is computed as discretionary.
+    Only the two newest Hall of Fame headings have counts on file, so 59 of the 64 entries are not
+    recorded as structured acknowledgements. human_read_on is null everywhere; no human has read
+    any source. Quotes written as a bare list item (the two assets) are copied as recorded by the
+    AI read and need a human check.

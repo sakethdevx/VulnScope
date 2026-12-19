@@ -1,7 +1,10 @@
 # DRAFT research record - NOT verified, NOT an authorisation. See verification.notes.
 # Prepared with AI assistance; pages read 2026-12-18 (first pass and a reconciliation pass).
 # Every quote below was read by an AI assistant and has NOT been re-checked by a human.
+# Migrated from schema v0.1 to v0.2 on 2026-12-19 (AI-assisted, no new page reads).
 # Replaces nothing: the original prose draft is research/organisations/who.md (unchanged).
+
+schema_version: "0.2"
 
 identity:
   id: who
@@ -13,12 +16,20 @@ identity:
 policy_sources:
   - kind: security_policy
     url: https://www.who.int/about/cybersecurity/vulnerability-hall-of-fame
+    retrieval_status: read_complete
+    attempted_on: 2026-12-18
     retrieved_on: 2026-12-18
+    retrieval_note: null
     content_sha256: null
+    human_read_on: null
   - kind: hall_of_fame
     url: https://www.who.int/about/cybersecurity/vulnerability-hall-of-fame/ethical-hacker-list
-    retrieved_on: 2026-12-18       # only about 52% was read verbatim; the rest is unread (see notes)
+    retrieval_status: read_partial
+    attempted_on: 2026-12-18
+    retrieved_on: 2026-12-18
+    retrieval_note: "About 52% (39,905 of 76,130 characters) was read verbatim; the rest was not obtained and the tool's summary of it was discarded as unreliable."
     content_sha256: null
+    human_read_on: null
 
 disclosure_policy:
   policy_url: https://www.who.int/about/cybersecurity/vulnerability-hall-of-fame
@@ -31,16 +42,24 @@ disclosure_policy:
   requires_account_or_platform: unknown      # reporting is by email; no account wording seen
 
 recognition_mechanisms:
-  - type: hall_of_fame
+  - id: hall-of-fame
+    type: hall_of_fame
     commitment: explicit
     conditions: "After remediation. The reporter may stay anonymous. The listing carries '(at their discretion)'; read in context 'their' appears to mean the reporter, but a human should confirm. The page also says WHO reserves the right to accept or reject any report and assesses severity at its discretion."
+    depends_on: []
+    conflicts_with: []
+    tiers: []
     opt_out_of_credit: true
     source_url: https://www.who.int/about/cybersecurity/vulnerability-hall-of-fame
     quote: "Once the vulnerability has been remediated, the reporter will be acknowledged, unless they wish to remain anonymous, and listed (at their discretion) on this website [...]"
     retrieved_on: 2026-12-18
-  - type: bounty
-    commitment: absent
-    conditions: "Policy states reporting is 'provided pro bono without expectation of financial or other compensation.' No reward wording was found by the AI reads."
+  - id: bounty
+    type: bounty
+    commitment: unknown            # was `absent` in the v0.1 record; see correction_log
+    conditions: "The policy states reporting is 'provided pro bono without expectation of financial or other compensation.' No reward wording was found by the AI reads. This is `unknown`, not `absent`: `absent` needs a complete human read and none has happened."
+    depends_on: []
+    conflicts_with: []
+    tiers: []
     opt_out_of_credit: unknown
     source_url: https://www.who.int/about/cybersecurity/vulnerability-hall-of-fame
     quote: null
@@ -49,11 +68,12 @@ recognition_mechanisms:
 # Names are deliberately NOT captured (minimal personal data); a human copies the handle as
 # published. These six entries are the first six at the top of the researcher list as read on
 # 2026-12-18; each date was displayed with a year. The list is not strictly chronological and
-# only about half of it was read, so "most recent" is not claimed.
+# only about half of it was read, so "most recent" is not claimed. [] would not mean "none".
 prior_acknowledgements:
   - kind: hall_of_fame
     url: https://www.who.int/about/cybersecurity/vulnerability-hall-of-fame/ethical-hacker-list
     published_on: 2026-10-23
+    published_period: null
     credited_as: unknown
     subject: "Remote Code Execution (RCE)"
     independent: unknown
@@ -61,6 +81,7 @@ prior_acknowledgements:
   - kind: hall_of_fame
     url: https://www.who.int/about/cybersecurity/vulnerability-hall-of-fame/ethical-hacker-list
     published_on: 2026-10-03
+    published_period: null
     credited_as: unknown
     subject: "Information Disclosure"
     independent: unknown
@@ -68,6 +89,7 @@ prior_acknowledgements:
   - kind: hall_of_fame
     url: https://www.who.int/about/cybersecurity/vulnerability-hall-of-fame/ethical-hacker-list
     published_on: 2026-09-29
+    published_period: null
     credited_as: unknown
     subject: "Remote Code Execution (RCE)"
     independent: unknown
@@ -75,6 +97,7 @@ prior_acknowledgements:
   - kind: hall_of_fame
     url: https://www.who.int/about/cybersecurity/vulnerability-hall-of-fame/ethical-hacker-list
     published_on: 2026-09-28
+    published_period: null
     credited_as: unknown
     subject: "Remote Code Execution (RCE)"
     independent: unknown
@@ -82,6 +105,7 @@ prior_acknowledgements:
   - kind: hall_of_fame
     url: https://www.who.int/about/cybersecurity/vulnerability-hall-of-fame/ethical-hacker-list
     published_on: 2026-09-26
+    published_period: null
     credited_as: unknown
     subject: "Broken Access Control"
     independent: unknown
@@ -89,15 +113,29 @@ prior_acknowledgements:
   - kind: hall_of_fame
     url: https://www.who.int/about/cybersecurity/vulnerability-hall-of-fame/ethical-hacker-list
     published_on: 2026-09-25
+    published_period: null
     credited_as: unknown
     subject: "Information Disclosure"
     independent: unknown
     observed_on: 2026-12-18
 
-# Not recorded as structured entries: the schema requires a testing `mode` (whitebox | blackbox)
-# and the policy states none, so recording one would be an inference. The scope wording is kept
-# verbatim in verification.notes instead. [] does NOT mean "no assets".
-permitted_assets: []
+# Scope information only. `unspecified` means the policy lists the asset as in scope and states no
+# testing method; it grants NO permission and never becomes a manifest mode. The policy gives no
+# asset list. A second scope sentence (starting mid-sentence, so not usable as a quote) is in
+# verification.notes.
+permitted_assets:
+  - asset: "publicly accessible WHO digital assets"
+    mode: unspecified
+    quote: "Technical details of cybersecurity vulnerabilities associated with publicly accessible WHO digital assets."
+    source_url: https://www.who.int/about/cybersecurity/vulnerability-hall-of-fame
+    notes: "Scope wording only; no asset list and no testing method are stated. Grants no permission."
+
+exclusions:
+  - kind: report_type
+    item: automated-tool-reports
+    quote: "Reports from automated tools or scans"
+    source_url: https://www.who.int/about/cybersecurity/vulnerability-hall-of-fame
+    notes: "Recorded in v0.1 as prohibited_activities.automated-tool-reports-out-of-scope; moved here. List-item wording as recorded by the AI read; a human should check it against the page."
 
 prohibited_activities:
   - activity: denial-of-service
@@ -109,29 +147,54 @@ prohibited_activities:
   - activity: public-disclosure-before-fix
     quote: "the vulnerability findings must remain confidential for at least 90 days following the report to WHO or until public disclosure of the vulnerability has been made on this website."
     source_url: https://www.who.int/about/cybersecurity/vulnerability-hall-of-fame
-  - activity: automated-tool-reports-out-of-scope
-    quote: "Reports from automated tools or scans"
-    source_url: https://www.who.int/about/cybersecurity/vulnerability-hall-of-fame
   - activity: social-engineering
     quote: "Social engineering attacks"
     source_url: https://www.who.int/about/cybersecurity/vulnerability-hall-of-fame
 
+# [] means "none recorded", not "none exist". The conditions the AI reads saw (declaration on human
+# rights and labour, first reporter only) exist only as paraphrase in verification.notes; no
+# verbatim quote is on file, so none is recorded here.
+eligibility_conditions: []
+
 reporting:
+  channels_status: listed
   channels:
     - kind: email
       address_or_url: vulnerability@who.int
       encrypted: true              # page says findings "should be communicated using PGP encrypted messages" (not "required")
   pgp_fingerprint: null            # a fingerprint is printed on the policy page; a human copies it, an AI transcription is not trusted
+  pgp_key_url: null                # no key link is on file
   expected_content: []             # not captured from the AI reads
   language: en
   response_targets:
     ack_days: unknown
     triage_days: unknown
     fix_days: unknown
+  response_statements: []
 
 responsiveness_evidence: []        # none recorded
 
 blockers: []                       # none assessed by a human
+
+correction_log:
+  - logged_on: 2026-12-19
+    found_on: 2026-12-18
+    kind: reader_error
+    field: permitted_assets.mode
+    was: "mode: blackbox, written because the v0.1 enum had no other value."
+    now: "The entry is recorded with mode: unspecified (listed as in scope, no testing method stated)."
+    found_by: ai_assisted_reconciliation
+    source_url: https://www.who.int/about/cybersecurity/vulnerability-hall-of-fame
+    evidence: "The v0.1 record's own comment said the policy does not state a method, and the reconciliation read found no testing-method wording (findings R17). The structured entry was removed on 2026-12-18 and is restored here as unspecified."
+  - logged_on: 2026-12-19
+    found_on: 2026-12-19
+    kind: reader_error
+    field: recognition_mechanisms.bounty.commitment
+    was: "absent"
+    now: "unknown"
+    found_by: ai_assisted_reconciliation
+    source_url: https://www.who.int/about/cybersecurity/vulnerability-hall-of-fame
+    evidence: "The record's own note says no reward wording was found by the AI reads. Protocol section 1a forbids recording absent from an AI 'not found'; absent needs a complete human read, which has not happened. The source did not change."
 
 verification:
   status: draft
@@ -152,7 +215,8 @@ verification:
     WHO publicly accessible information systems." and "Technical details of cybersecurity
     vulnerabilities associated with publicly accessible WHO digital assets." The page describes no
     permitted testing methods and no safe harbour. It lists qualifying classes and an out-of-scope
-    list (not recorded here); IDOR is limited to web applications using non-WHO accounts.
+    list (only the two items above are recorded); IDOR is limited to web applications using non-WHO
+    accounts.
     Facts in the original prose draft not supported: "PGP is required" (the page says "should").
     Researcher list: about 52% (39,905 of 76,130 characters) was read verbatim; the reading tool
     supplied an unreliable summary of the remainder, which was discarded. One entry in the read
@@ -163,3 +227,10 @@ verification:
     contact details to the affected vendor unless the reporter asks otherwise; first reporter only.
     Fields set to unknown or [] were "not found" or not assessed, not "absent".
     Homepage derived from the cited URLs, not independently checked.
+    Schema v0.2 migration (2026-12-19, AI-assisted, no new page reads): added schema_version,
+    retrieval states, ids and relationships, the unspecified scope entry, the exclusions entry,
+    channels_status and the correction_log. The bounty commitment was changed from absent to
+    unknown (see correction_log). public_disclosure_permitted stays unknown: the 90-day sentence
+    also says "or until public disclosure of the vulnerability has been made on this website",
+    which a human must map to restricted or conditional; nothing was inferred. human_read_on is
+    null everywhere; no human has read any source.
