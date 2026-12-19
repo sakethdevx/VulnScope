@@ -106,7 +106,7 @@ authorisation machinery has been proven on the white-box path.
 | Static analysis | Semgrep, OSV-Scanner, Gitleaks, Trivy | Phase 5 |
 | Dynamic testing | OWASP ZAP (authorised targets only) | Phase 12 |
 | Frontend | React / Next.js | Phase 11 |
-| AI | Provider-agnostic interface; provider **not yet chosen** | Phase 7 |
+| AI | Provider-agnostic interface; **manual (copy-paste) provider only**, no network provider; any API or local runtime needs your approval | Phase 7 (done) |
 
 Dependencies are introduced **only when the phase that needs them begins**.
 Runtime dependencies so far: `pydantic`, `pyyaml` (Phase 1a); `httpx`, `sqlalchemy`, `alembic`, `psycopg` (Phase 2); `unidiff` (Phase 3). No local LLM runtime is
