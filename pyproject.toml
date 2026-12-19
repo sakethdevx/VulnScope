@@ -20,7 +20,11 @@ classifiers = [
 ]
 # Runtime dependencies are added phase by phase, only when first needed.
 # See PROJECT_PLAN.md for which phase introduces which dependency.
-dependencies = []
+# Phase 1a: pydantic (validated models), pyyaml (manifest and record loading).
+dependencies = [
+    "pydantic>=2.7",
+    "pyyaml>=6",
+]
 
 [project.optional-dependencies]
 dev = [

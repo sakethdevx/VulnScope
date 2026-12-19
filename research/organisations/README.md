@@ -4,7 +4,7 @@ This directory holds **manually researched, human-verified** records of what org
 about vulnerability disclosure and researcher recognition. Schema: **v0.2**.
 
 **Current state.** It contains five **draft** pilot records (`<id>.yaml`). None is verified, and none authorises testing. They were first written
-to schema v0.1 and are being migrated to v0.2 (see [the pilot findings](../../docs/phase0-pilot-findings.md)). The `<id>.md` files beside them are
+to schema v0.1 and have been migrated to v0.2 (see [the pilot findings](../../docs/phase0-pilot-findings.md)). The `<id>.md` files beside them are
 the original prose research notes: **they are not records**, they are kept unchanged as an audit trail, and nothing reads them.
 
 - Procedure: [docs/organisation-research-protocol.md](../../docs/organisation-research-protocol.md)

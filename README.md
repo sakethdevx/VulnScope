@@ -109,7 +109,7 @@ authorisation machinery has been proven on the white-box path.
 | AI | Provider-agnostic interface; provider **not yet chosen** | Phase 7 |
 
 Dependencies are introduced **only when the phase that needs them begins**.
-The current project has zero runtime dependencies. No local LLM runtime is
+Runtime dependencies so far: `pydantic` and `pyyaml` (Phase 1a). No local LLM runtime is
 assumed, and no paid service will be added without asking first.
 
 ## Repository layout
@@ -181,8 +181,8 @@ ruff format --check .        # formatting
 
 | Phase | Theme |
 |---|---|
-| 0 | Documentation, foundation and organisation research (**current**) |
-| 1a / 1b | Core safety (ScopeGuard, audit, state machine) / organisation records and recognition scoring |
+| 0 | Documentation, foundation and organisation research (records drafted; awaiting human verification) |
+| 1a / 1b | (**1a done**) Core safety (ScopeGuard, audit, state machine) / organisation records and recognition scoring |
 | 2 | Advisory intelligence ingestion + PostgreSQL |
 | 3 | Curated vulnerable/fixed corpus (50-100 pairs) and benchmark seed |
 | 4 | Root causes, security invariants and pattern database |

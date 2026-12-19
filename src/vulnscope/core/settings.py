@@ -1,0 +1,75 @@
+"""Typed settings from environment variables and an optional YAML file.
+
+Precedence (highest first): environment (``VULNSCOPE_*``), settings file, defaults. There are no
+secrets in this phase; ``redact`` exists so that anything that later prints settings or logs
+configuration masks values whose names look secret.
+"""
+
+from __future__ import annotations
+
+import os
+from collections.abc import Mapping
+from pathlib import Path
+from typing import Annotated, Any
+
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+from vulnscope.core.errors import ConfigurationError, ManifestError
+from vulnscope.core.yamlio import load_yaml_file
+
+ENV_PREFIX = "VULNSCOPE_"
+SETTINGS_FILE_ENV = "VULNSCOPE_SETTINGS_FILE"
+_SECRET_HINTS = ("secret", "token", "password", "passwd", "api_key", "apikey", "private_key")
+
+
+class Settings(BaseModel):
+    """Runtime configuration. Paths are relative to the working directory unless absolute."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    scopes_dir: Path = Path("scopes")
+    audit_log_path: Path = Path("data/audit.jsonl")
+    workspace_dir: Path = Path("workspace")
+    evidence_dir: Path = Path("evidence")
+    max_policy_age_days: Annotated[int, Field(ge=1, le=3650)] = 180
+
+    @classmethod
+    def load(cls, env: Mapping[str, str] | None = None) -> Settings:
+        """Build settings from ``env`` (default: ``os.environ``) and the optional settings file."""
+        env = os.environ if env is None else env
+        values: dict[str, Any] = {}
+        file_name = env.get(SETTINGS_FILE_ENV)
+        if file_name:
+            try:
+                data = load_yaml_file(Path(file_name))
+            except ManifestError as exc:
+                raise ConfigurationError(str(exc)) from exc
+            if data is None:
+                data = {}
+            if not isinstance(data, dict):
+                raise ConfigurationError("settings file must be a YAML mapping")
+            values.update(data)
+        known = set(cls.model_fields)
+        for key, value in env.items():
+            if key.startswith(ENV_PREFIX) and key != SETTINGS_FILE_ENV:
+                name = key.removeprefix(ENV_PREFIX).lower()
+                if name not in known:
+                    raise ConfigurationError(f"unknown setting {key}")
+                values[name] = value
+        try:
+            return cls.model_validate(values)
+        except ValidationError as exc:
+            raise ConfigurationError(f"invalid settings: {exc}") from exc
+
+
+def redact(values: Mapping[str, Any]) -> dict[str, Any]:
+    """Copy ``values`` with anything secret-looking replaced by ``'***'`` (recursively)."""
+    cleaned: dict[str, Any] = {}
+    for key, value in values.items():
+        if any(hint in key.lower() for hint in _SECRET_HINTS):
+            cleaned[key] = "***"
+        elif isinstance(value, Mapping):
+            cleaned[key] = redact(value)
+        else:
+            cleaned[key] = value
+    return cleaned

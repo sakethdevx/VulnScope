@@ -65,7 +65,8 @@ Rules of thumb:
 - Anything that can reach a target or run a tool takes a `ScopeGuard` and uses it.
   This is enforced by construction (the guard is a required constructor argument) and
   by tests.
-- Import direction is checked by a test (planned in Phase 1a).
+- Import direction is checked by `tests/test_import_direction.py` (Phase 1a). It also enforces that only
+  `reporting` and `api` may import `organisations`.
 
 ## 3. System context
 
