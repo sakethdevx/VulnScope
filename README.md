@@ -186,7 +186,7 @@ ruff format --check .        # formatting
 | 2 | (**done**; PostgreSQL path tested only when a database URL is supplied) Advisory intelligence ingestion + PostgreSQL |
 | 3 | (**tooling done; the pairs themselves are a human task, none exist yet**) Curated vulnerable/fixed corpus (50-100 pairs) and benchmark seed |
 | 4 | (**schema and rules done; the library is empty until a human curates patterns**) Root causes, security invariants and pattern database |
-| 5a / 5b | Static-analysis integration / evaluation framework and baselines |
+| 5a / 5b | (**both built**; the four analyser tools are not installed here, and no benchmark exists until a human curates pairs) Static-analysis integration / evaluation framework and baselines |
 | 6 | Cross-repository discovery |
 | 7 | AI-assisted analysis (manual provider first) and AI evaluation |
 | 8 | Evidence and verification |

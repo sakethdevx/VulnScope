@@ -1,8 +1,7 @@
-"""Evaluation framework: benchmark of known vulnerable/fixed cases, metrics, baselines.
+"""Evaluation framework (Phase 5b): benchmark cases, metrics with confidence intervals,
+cross-repository transfer, baselines and reproducible run records.
 
-Measures precision, recall, false-positive rate and cross-repository pattern transfer, and
-compares against conventional static analysis (e.g. stock Semgrep rulesets).
-
-Planned: Phase 5b (AI evaluation in Phase 7).
-The sealed ``test`` split is used only for reported evaluations.
+Claims about the approach are backed by these numbers, with the caution a 50-100 case benchmark
+deserves: every proportion is reported with a Wilson interval. The sealed ``test`` split may be
+read only for a reported evaluation, never for iteration.
 """
