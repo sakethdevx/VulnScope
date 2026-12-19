@@ -9,21 +9,14 @@ git revision (needs history; a review/CI step) and nothing that could set ``huma
 
 from __future__ import annotations
 
-import re
 from collections.abc import Iterable
 from datetime import date
 
+from vulnscope.core.actors import is_automated_actor
 from vulnscope.organisations.effective import STRENGTH, effective_commitments
 from vulnscope.organisations.models import OrganisationRecord
 
-_AUTOMATED_MARKERS = re.compile(
-    r"\b(ai|bot|system|claude|assistant|gpt|llm|automated|script)\b", re.IGNORECASE
-)
 READ_STATES = {"read_complete", "read_partial"}
-
-
-def is_automated_actor(name: str) -> bool:
-    return bool(_AUTOMATED_MARKERS.search(name))
 
 
 def _future(label: str, value: date | None, today: date) -> Iterable[str]:

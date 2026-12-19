@@ -109,7 +109,7 @@ authorisation machinery has been proven on the white-box path.
 | AI | Provider-agnostic interface; provider **not yet chosen** | Phase 7 |
 
 Dependencies are introduced **only when the phase that needs them begins**.
-Runtime dependencies so far: `pydantic`, `pyyaml` (Phase 1a); `httpx`, `sqlalchemy`, `alembic`, `psycopg` (Phase 2). No local LLM runtime is
+Runtime dependencies so far: `pydantic`, `pyyaml` (Phase 1a); `httpx`, `sqlalchemy`, `alembic`, `psycopg` (Phase 2); `unidiff` (Phase 3). No local LLM runtime is
 assumed, and no paid service will be added without asking first.
 
 ## Repository layout
@@ -184,7 +184,7 @@ ruff format --check .        # formatting
 | 0 | Documentation, foundation and organisation research (records drafted; awaiting human verification) |
 | 1a / 1b | (**1a, 1b done**) Core safety (ScopeGuard, audit, state machine) / organisation records and recognition scoring |
 | 2 | (**done**; PostgreSQL path tested only when a database URL is supplied) Advisory intelligence ingestion + PostgreSQL |
-| 3 | Curated vulnerable/fixed corpus (50-100 pairs) and benchmark seed |
+| 3 | (**tooling done; the pairs themselves are a human task, none exist yet**) Curated vulnerable/fixed corpus (50-100 pairs) and benchmark seed |
 | 4 | Root causes, security invariants and pattern database |
 | 5a / 5b | Static-analysis integration / evaluation framework and baselines |
 | 6 | Cross-repository discovery |
