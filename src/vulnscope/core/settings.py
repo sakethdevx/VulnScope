@@ -8,11 +8,12 @@ configuration masks values whose names look secret.
 from __future__ import annotations
 
 import os
+import re
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Annotated, Any
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, ValidationError, field_validator
 
 from vulnscope.core.errors import ConfigurationError, ManifestError
 from vulnscope.core.yamlio import load_yaml_file
@@ -34,6 +35,11 @@ class Settings(BaseModel):
     max_policy_age_days: Annotated[int, Field(ge=1, le=3650)] = 180
     # Ecosystems the researcher can analyse (rubric criterion C4); empty means C4 stays unknown.
     supported_ecosystems: tuple[str, ...] = ()
+    # PostgreSQL is the target (``postgresql+psycopg://user:pass@host/db``); SQLite is the local
+    # default so the tool runs without a server. Never print this value: use ``redact_url``.
+    database_url: SecretStr = SecretStr("sqlite:///data/vulnscope.db")
+    nvd_api_key: SecretStr | None = None
+    advisory_cache_dir: Path = Path("data/http-cache")
 
     @field_validator("supported_ecosystems", mode="before")
     @classmethod
@@ -82,3 +88,11 @@ def redact(values: Mapping[str, Any]) -> dict[str, Any]:
         else:
             cleaned[key] = value
     return cleaned
+
+
+_URL_PASSWORD = re.compile(r"(://[^:/@\s]+:)[^@/\s]+@")
+
+
+def redact_url(url: str) -> str:
+    """Mask the password in a database URL: ``postgresql://u:secret@h/d`` -> ``...u:***@h/d``."""
+    return _URL_PASSWORD.sub(r"\1***@", url)

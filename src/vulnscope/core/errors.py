@@ -31,3 +31,11 @@ class HumanApprovalRequired(VulnScopeError):
 
 class InvalidTransition(VulnScopeError):
     """A finding was asked to move along an edge the lifecycle does not have."""
+
+
+class FetchError(VulnScopeError):
+    """A public-API fetch failed (after retries) or returned something unusable."""
+
+
+class HostNotAllowed(ScopeViolation):
+    """The HTTP client refused a host that is not on its fixed allowlist of advisory sources."""
