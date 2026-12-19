@@ -182,7 +182,7 @@ ruff format --check .        # formatting
 | Phase | Theme |
 |---|---|
 | 0 | Documentation, foundation and organisation research (records drafted; awaiting human verification) |
-| 1a / 1b | (**1a done**) Core safety (ScopeGuard, audit, state machine) / organisation records and recognition scoring |
+| 1a / 1b | (**1a, 1b done**) Core safety (ScopeGuard, audit, state machine) / organisation records and recognition scoring |
 | 2 | Advisory intelligence ingestion + PostgreSQL |
 | 3 | Curated vulnerable/fixed corpus (50-100 pairs) and benchmark seed |
 | 4 | Root causes, security invariants and pattern database |

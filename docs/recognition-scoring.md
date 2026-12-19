@@ -165,3 +165,27 @@ Response statements (`reporting.response_statements`) are informational and are 
 - During the Phase 0 pilot (5-10 organisations), the researcher checks whether the profile matches their own
   judgement; disagreements change the rubric (new `rubric_version`), not the individual result.
 - Phase 10 recalibration: compare predicted recognition with **actual outcomes** of reports; adjust weights openly.
+
+## Implementation notes (Phase 1b; interpretation choices for the human review gate)
+
+`vulnscope.organisations.scoring` implements rubric 0.1.1 exactly as written, with `Fraction` arithmetic and integer coverage. Where the rubric
+leaves a mapping to judgement, the implementation takes the **conservative** reading, so missing data can never raise a score. No points,
+maxima or thresholds were changed. The researcher should confirm or change these mappings; a change is a new `rubric_version`.
+
+| Criterion | How the record is read |
+|---|---|
+| A1 | Public-credit mechanisms (`hall_of_fame`, `advisory_credit`, `acknowledgements_page`): the strongest **effective** commitment wins |
+| A2, A3, A6 | Same rule over `cve_credit`; over `letter_of_recognition`, `swag` and any non-bounty mechanism with `tiers`; over `bounty` |
+| A4 | Earned if any mechanism states `opt_out_of_credit` as `true` or `false`; otherwise unknown |
+| A5 | **Always unknown for now**: it needs a dated official page, and the schema records when a page was *retrieved*, not when the policy was published or revised |
+| B1, B3 | As clarified in 0.1.1 (windows of 24 and 12 months, periods counted only when wholly inside, future ends clipped). Zero countable entries is **unknown**, not 0, because an empty or partial list means "none recorded" |
+| B2 | **Always unknown for now**: no field records whether an acknowledgement concerned a comparable issue |
+| B4 | Earned if any acknowledgement is independently corroborated (`true`); not earned only if every recorded one is `false` |
+| C1 | Earned if any in-scope asset is listed (including `unspecified`), or an open-source project has a read security policy |
+| C2 | Needs a `whitebox` asset **and** an `explicit` safe harbour. `unspecified` never earns it |
+| C3, C5 | C3: any prohibited activity recorded. C5: a `whitebox` asset exists (never `unspecified`) |
+| C4 | Uses the `supported_ecosystems` setting; unknown while it or the record's ecosystems are empty |
+| D1-D5 | D1 from `channels_status`; D2 from plain-day targets only; D3 from `coordinated_disclosure` or a window; D4 from `responsiveness_evidence`; D5 from an encrypted channel or a PGP fingerprint/key URL |
+
+`not earned` is used only where the record positively says the thing is absent or false. The five pilot records are drafts, so they are
+**not scoreable** and the shortlist is empty until a human verifies at least one.

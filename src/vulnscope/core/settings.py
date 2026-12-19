@@ -12,7 +12,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Annotated, Any
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from vulnscope.core.errors import ConfigurationError, ManifestError
 from vulnscope.core.yamlio import load_yaml_file
@@ -32,6 +32,15 @@ class Settings(BaseModel):
     workspace_dir: Path = Path("workspace")
     evidence_dir: Path = Path("evidence")
     max_policy_age_days: Annotated[int, Field(ge=1, le=3650)] = 180
+    # Ecosystems the researcher can analyse (rubric criterion C4); empty means C4 stays unknown.
+    supported_ecosystems: tuple[str, ...] = ()
+
+    @field_validator("supported_ecosystems", mode="before")
+    @classmethod
+    def _split_commas(cls, value: Any) -> Any:
+        if isinstance(value, str):
+            return tuple(part.strip().lower() for part in value.split(",") if part.strip())
+        return value
 
     @classmethod
     def load(cls, env: Mapping[str, str] | None = None) -> Settings:

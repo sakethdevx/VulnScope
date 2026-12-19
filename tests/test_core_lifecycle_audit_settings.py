@@ -270,3 +270,9 @@ def test_settings_ignore_unrelated_environment() -> None:
 def test_redact_masks_secret_looking_keys_recursively() -> None:
     out = redact({"api_key": "x", "nested": {"Password": "y", "ok": 1}, "name": "n"})
     assert out == {"api_key": "***", "nested": {"Password": "***", "ok": 1}, "name": "n"}
+
+
+def test_supported_ecosystems_setting() -> None:
+    assert Settings.load({}).supported_ecosystems == ()
+    env = {"VULNSCOPE_SUPPORTED_ECOSYSTEMS": "Python, npm ,"}
+    assert Settings.load(env).supported_ecosystems == ("python", "npm")

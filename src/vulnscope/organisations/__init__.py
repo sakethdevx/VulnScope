@@ -1,9 +1,9 @@
-"""Recognition intelligence: organisation records, verification, scoring, outcome tracking.
+"""Organisation records and recognition scoring (Phase 1b).
 
-Organisation research starts in Phase 0 (manual, public sources; see docs/schemas/organisation.md).
-Models, validation and scoring: Phase 1b. Persistence: Phase 2. Outcome tracking: Phase 10.
+Validates the human-researched records in ``research/organisations/`` against
+``docs/schemas/organisation.md`` (v0.2), computes effective commitments and staleness, and scores a
+record with the versioned rubric in ``docs/recognition-scoring.md``.
 
-Boundary: scores order a human's reading list only. This package must never create scope manifests,
-widen scope, trigger discovery or contact organisations. It sits below ``discovery``,
-so discovery cannot import it.
+Boundary (test-enforced): nothing here creates scope manifests, calls ScopeGuard, triggers
+discovery, or contacts anyone. A score orders a human's reading list and never authorises anything.
 """
